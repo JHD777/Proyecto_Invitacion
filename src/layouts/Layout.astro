@@ -3,6 +3,7 @@
  * Layout base: fuentes, SEO, OpenGraph/Twitter, JSON-LD y los scripts globales
  * (revelados al scroll, fallback de imágenes, desbloqueo de scroll).
  */
+import ScrollBackdrop from '../components/ScrollBackdrop.astro';
 import { invitation } from '../data/invitation';
 import { absoluteUrl, asset } from '../lib/asset';
 import '../styles/global.css';
@@ -133,6 +134,8 @@ const structuredData = {
     >
       Saltar al contenido
     </a>
+
+    <ScrollBackdrop />
 
     <slot />
 
