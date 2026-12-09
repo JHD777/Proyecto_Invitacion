@@ -9,14 +9,14 @@
   --font-display: 'Cormorant Garamond', 'Playfair Display', ui-serif, Georgia,
     'Times New Roman', serif;
 
-  --color-midnight: #090b10;
-  --color-night: #111622;
-  --color-night-2: #161d2b;
+  --color-midnight: #070709;
+  --color-night: #0e0e12;
+  --color-night-2: #161410;
 
   --color-gold: #d4af37;
-  --color-champagne: #e8ce7a;
-  --color-ivory: #f7f4eb;
-  --color-warm: #a8a29e;
+  --color-champagne: #ebd073;
+  --color-ivory: #f8f5ec;
+  --color-warm: #ada69b;
 
   --shadow-gold-soft: 0 30px 90px -60px rgba(212, 175, 55, 0.55);
 }
@@ -36,15 +36,15 @@
     background-image:
       radial-gradient(
         85rem 55rem at 12% -18%,
-        rgba(212, 175, 55, 0.11),
+        rgba(212, 175, 55, 0.13),
         transparent 62%
       ),
       radial-gradient(
         70rem 48rem at 96% 2%,
-        rgba(31, 45, 76, 0.6),
+        rgba(235, 208, 115, 0.07),
         transparent 62%
       ),
-      linear-gradient(180deg, #090b10 0%, #0a0d14 38%, #111622 100%);
+      linear-gradient(180deg, #070709 0%, #0b0b0e 42%, #13110d 100%);
     background-repeat: no-repeat;
     background-attachment: fixed;
     overflow-x: hidden;
@@ -86,6 +86,11 @@
   /* Si una imagen no existe todavía, se oculta y deja ver el placeholder */
   img[data-image][data-image-error] {
     opacity: 0;
+  }
+
+  [data-image-frame][data-transparent='true']:has(img[data-image-error])
+    [data-image-placeholder] {
+    display: flex;
   }
 
   /* Scrollbar discreto */

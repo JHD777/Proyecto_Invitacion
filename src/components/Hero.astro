@@ -37,15 +37,16 @@ const reception = event.blocks[1] ?? event.blocks[0];
         class="h-px w-6 bg-gradient-to-r from-transparent to-gold/40 sm:w-12"
       ></span>
 
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-3.5 sm:gap-4">
         <ImageFrame
           src={school.logo.src}
           alt={school.logo.alt}
           monogram={school.monogram}
           loading="eager"
           fetchpriority="high"
-          class="size-11 rounded-full border border-gold/25 bg-[#0a0d14] sm:size-12"
-          imgClass="object-contain bg-[#0a0d14] p-1.5"
+          transparent
+          class="size-16 shrink-0 bg-transparent sm:size-20 lg:size-24"
+          imgClass="object-contain drop-shadow-[0_8px_22px_rgba(212,175,55,0.22)]"
         />
         <div class="text-left leading-tight">
           <p
@@ -192,11 +193,11 @@ const reception = event.blocks[1] ?? event.blocks[0];
         <div
           class="mt-8 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center sm:justify-center sm:gap-4 lg:justify-start"
         >
-          <a href="#rsvp" class="btn-gold">
-            Confirmar asistencia
+          <a href="#detalles" class="btn-gold">
+            Ubicación y detalles
             <ArrowDown size={15} stroke-width={1.6} aria-hidden="true" />
           </a>
-          <a href="#detalles" class="btn-outline">Ver detalles</a>
+          <a href="#itinerario" class="btn-outline">Ver itinerario</a>
         </div>
       </div>
     </div>

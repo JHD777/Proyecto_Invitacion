@@ -18,6 +18,8 @@ interface Props {
   loading?: 'lazy' | 'eager';
   fetchpriority?: 'high' | 'low' | 'auto';
   sizes?: string;
+  /** Para PNGs con fondo transparente: oculta el placeholder salvo si hay error */
+  transparent?: boolean;
 }
 
 const {
@@ -30,15 +32,26 @@ const {
   loading = 'lazy',
   fetchpriority = 'auto',
   sizes,
+  transparent = false,
 } = Astro.props;
 ---
 
 <div
-  class:list={['relative isolate overflow-hidden bg-night', className]}
+  data-image-frame
+  data-transparent={transparent ? 'true' : undefined}
+  class:list={[
+    'relative isolate overflow-hidden',
+    !transparent && 'bg-night',
+    className,
+  ]}
 >
-  <!-- Placeholder (visible solo mientras la imagen no carga) -->
+  <!-- Placeholder (en modo transparente solo aparece si la imagen falla) -->
   <div
-    class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[radial-gradient(120%_100%_at_50%_0%,#1a2233_0%,#111622_45%,#090b10_100%)] px-4 text-center"
+    data-image-placeholder
+    class:list={[
+      'absolute inset-0 flex-col items-center justify-center gap-3 bg-[radial-gradient(120%_100%_at_50%_0%,#1a2233_0%,#111622_45%,#090b10_100%)] px-4 text-center',
+      transparent ? 'hidden' : 'flex',
+    ]}
     aria-hidden="true"
   >
     <span class="absolute inset-2.5 border border-gold/15"></span>

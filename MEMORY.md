@@ -28,11 +28,15 @@ Registro vivo de las decisiones de diseño, preferencias del propietario y estad
 
 ---
 
-## Pendientes (Esperando Datos del Usuario)
-- [ ] Nombre del colegio, logo oficial (`public/images/logo-colegio.png`) y colores institucionales.
-- [ ] Nombre completo del bachiller, iniciales, año, foto principal (`public/images/bachiller.jpg`) y dedicatoria.
-- [ ] Fecha, hora, dirección y enlace/coordenadas GPS exactas del Acto Académico y/o Recepción.
-- [ ] Fotos para «Mis recuerdos» (`public/images/galeria-1..4.jpg`).
-- [ ] Archivo `public/audio/music.mp3`.
-- [ ] Ajustar `src/pages/index.astro` / `EventDetails.astro` para quitar Dress Code y RSVP e incorporar extras de ubicación/GPS.
-- [ ] Configurar usuario real en `astro.config.mjs` (`GITHUB_USER`).
+## Pendientes / Estado Actual
+- [x] Nombre del colegio (**Colegio Nacional Manuel María Caballero**), escudo (`public/images/logo-colegio.png`) y paleta negro/dorado aplicados.
+- [x] Promoción **CELANS 2026**, Vallegrande, Santa Cruz, Bolivia.
+- [x] Fecha y ubicación configuradas: **Viernes 25 de Diciembre de 2026, 09:00 hrs** en **Coliseo Yamil Anas de Vallegrande**.
+- [x] Usuario de GitHub configurado en `astro.config.mjs`: **`jhd777`**.
+- [x] Eliminados Dress Code y RSVP; agregado bloque de **Google Calendar / archivo `.ics` / Compartir** y botón **Ver ubicación GPS**.
+- [x] Archivo `public/audio/music.mp3` convertido desde `music.opus` y activo.
+- [x] Itinerario ajustado a la mañana (**08:40 – 11:45**, acto principal a las **09:00 hrs**).
+- [x] Sello e iniciales temporales actualizadas a **`2026`** (en lugar de `MMC`), más animación de destellos dorados al abrir la invitación.
+- [ ] Datos personales del bachiller (nombre completo, iniciales y foto `public/images/bachiller.jpg`) pendientes por privacidad hasta el despliegue final.
+- [ ] Fotos reales de «Mis recuerdos» (`public/images/galeria-1..4.jpg`).
+- [ ] Borrar `public/audio/music.opus` y reemplazar `public/audio/music.mp3` por pista libre de derechos antes de publicar en GitHub Pages.

@@ -1,18 +1,45 @@
 ---
 /**
- * Detalles del evento: Acto Académico y Recepción/Celebración (cada uno con su
- * lugar, hora, dirección y enlace a Google Maps) + Código de vestimenta.
+ * Detalles del evento: Acto Académico / Recepción (con lugar, hora, dirección y
+ * enlace a Google Maps) + tarjeta de Recordatorio (Google Calendar / .ics / Compartir).
  */
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import CalendarPlus from '@lucide/astro/icons/calendar-plus';
 import Clock from '@lucide/astro/icons/clock';
+import Download from '@lucide/astro/icons/download';
 import GraduationCap from '@lucide/astro/icons/graduation-cap';
-import Shirt from '@lucide/astro/icons/shirt';
+import MapPin from '@lucide/astro/icons/map-pin';
+import Share2 from '@lucide/astro/icons/share-2';
 import Wine from '@lucide/astro/icons/wine';
 import { invitation } from '../data/invitation';
 import DetailCard from './DetailCard.astro';
 import SectionHeading from './SectionHeading.astro';
 
-const { event, dressCode } = invitation;
+const { event, bachiller, school } = invitation;
+const primaryBlock = event.blocks[0];
+const isSingleBlock = event.blocks.length === 1;
+
+// Construir URL de Google Calendar a partir de event.dateISO (duración 3 horas)
+const startDate = new Date(event.dateISO);
+const endDate = new Date(startDate.getTime() + 3 * 60 * 60 * 1000);
+const toGCalStamp = (d: Date): string =>
+  d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+
+const gcalTitle = `${event.title} · ${bachiller.fullName} (${school.name})`;
+const gcalLocation = primaryBlock
+  ? `${primaryBlock.venue.name}, ${primaryBlock.venue.address}, ${primaryBlock.venue.city}`
+  : school.name;
+const gcalDetails = `${event.kicker} — ${school.name}. ${bachiller.invitation}`;
+
+const gcalUrl =
+  'https://calendar.google.com/calendar/render?' +
+  new URLSearchParams({
+    action: 'TEMPLATE',
+    text: gcalTitle,
+    dates: `${toGCalStamp(startDate)}/${toGCalStamp(endDate)}`,
+    details: gcalDetails,
+    location: gcalLocation,
+  }).toString();
 ---
 
 <section id="detalles" class="section">
@@ -20,10 +47,15 @@ const { event, dressCode } = invitation;
     <SectionHeading
       eyebrow="Detalles"
       title="Dónde y cuándo"
-      subtitle={`${event.dateLabel}. Dos momentos, un mismo motivo: celebrar juntos el final de una etapa.`}
+      subtitle={`${event.dateLabel}. ${isSingleBlock ? 'Un momento especial para celebrar juntos el final de esta etapa.' : 'Dos momentos, un mismo motivo: celebrar juntos el final de una etapa.'}`}
     />
 
-    <div class="mt-12 grid gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-5">
+    <div
+      class:list={[
+        'mt-12 grid gap-4 sm:mt-14 sm:gap-5',
+        isSingleBlock ? 'mx-auto max-w-2xl' : 'sm:grid-cols-2',
+      ]}
+    >
       {
         event.blocks.map((block, index) => (
           <DetailCard label={block.label} delay={index * 90}>
@@ -49,21 +81,31 @@ const { event, dressCode } = invitation;
             </p>
 
             <div class="mt-4 border-t border-gold/10 pt-4">
-              <p class="font-display text-lg leading-tight text-ivory/90">
-                {block.venue.name}
-              </p>
-              <p class="mt-1 text-[0.78rem] leading-relaxed text-warm/70">
-                {block.venue.address}
-                <span class="block text-warm/50">{block.venue.city}</span>
-              </p>
+              <div class="flex items-start gap-2 text-ivory/90">
+                <MapPin
+                  size={15}
+                  stroke-width={1.5}
+                  class="mt-1 shrink-0 text-champagne/80"
+                  aria-hidden="true"
+                />
+                <div>
+                  <p class="font-display text-lg leading-tight">
+                    {block.venue.name}
+                  </p>
+                  <p class="mt-1 text-[0.78rem] leading-relaxed text-warm/70">
+                    {block.venue.address}
+                    <span class="block text-warm/50">{block.venue.city}</span>
+                  </p>
+                </div>
+              </div>
 
               <a
                 href={block.venue.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-outline mt-3.5 !px-5 !py-2.5 !text-[0.58rem]"
+                class="btn-outline mt-4 !px-5 !py-2.5 !text-[0.58rem]"
               >
-                Cómo llegar
+                Ver ubicación GPS
                 <ArrowUpRight size={13} stroke-width={1.6} aria-hidden="true" />
               </a>
 
@@ -75,95 +117,143 @@ const { event, dressCode } = invitation;
         ))
       }
 
-      <!-- Código de vestimenta -->
+      <!-- Recordatorio en calendario y compartir -->
       <article
-        class="card-glass sm:col-span-2"
+        class:list={[
+          'card-glass',
+          !isSingleBlock && 'sm:col-span-2',
+        ]}
         data-reveal
-        style="--reveal-delay: 60ms"
+        style="--reveal-delay: 80ms"
       >
-        <div
-          class="relative grid gap-8 sm:grid-cols-[1.05fr_1fr] sm:gap-10 sm:p-2"
-        >
+        <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div class="flex items-center gap-4">
-              <span
-                class="grid size-11 shrink-0 place-items-center rounded-full border border-gold/25 bg-gold/[0.06] text-champagne"
-                aria-hidden="true"
-              >
-                <Shirt size={18} stroke-width={1.35} />
-              </span>
-              <div>
-                <p class="text-[0.52rem] font-semibold uppercase tracking-[0.34em] text-warm/60">
-                  {dressCode.subtitle}
-                </p>
-                <h3 class="mt-1 font-display text-2xl leading-tight text-ivory sm:text-[1.75rem]">
-                  {dressCode.title}
-                </h3>
-              </div>
-            </div>
-
-            <p class="mt-5 text-[0.8rem] leading-relaxed text-warm/80">
-              {dressCode.description}
+            <p class="text-[0.52rem] font-semibold uppercase tracking-[0.34em] text-champagne/75">
+              Agenda &amp; Recordatorio
             </p>
-
-            <div class="mt-5 border-t border-gold/10 pt-4">
-              <p class="text-[0.68rem] uppercase leading-relaxed tracking-[0.2em] text-champagne/60">
-                A evitar
-              </p>
-              <p class="mt-2 text-[0.74rem] leading-relaxed text-warm/70">
-                {dressCode.avoidNote}
-              </p>
-            </div>
+            <h3 class="mt-1.5 font-display text-xl leading-tight text-ivory sm:text-2xl">
+              Guarda la fecha en tu calendario
+            </h3>
+            <p class="mt-1.5 text-[0.76rem] leading-relaxed text-warm/70">
+              {event.dateLabel} · {event.timeLabel}
+            </p>
           </div>
 
-          <div class="space-y-6">
-            <div>
-              <p class="label">Paleta sugerida</p>
-              <ul class="flex flex-wrap gap-x-4 gap-y-4">
-                {
-                  dressCode.suggested.map((color) => (
-                    <li class="flex w-14 flex-col items-center gap-2">
-                      <span
-                        class="block size-9 rounded-full border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_6px_18px_-6px_rgba(0,0,0,0.9)]"
-                        style={`background-color:${color.hex}`}
-                        title={color.name}
-                      />
-                      <span class="text-center text-[0.48rem] uppercase leading-tight tracking-[0.12em] text-warm/65">
-                        {color.name}
-                      </span>
-                    </li>
-                  ))
-                }
-              </ul>
-            </div>
+          <div class="flex flex-wrap gap-2.5">
+            <a
+              href={gcalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline !px-4 !py-2.5 !text-[0.56rem]"
+            >
+              <CalendarPlus size={13} stroke-width={1.6} aria-hidden="true" />
+              Google Calendar
+            </a>
 
-            <div>
-              <p class="label">Evitar</p>
-              <ul class="flex flex-wrap gap-x-4 gap-y-4">
-                {
-                  dressCode.avoid.map((color) => (
-                    <li class="flex w-14 flex-col items-center gap-2">
-                      <span
-                        class="relative block size-9 rounded-full border border-white/15"
-                        style={`background-color:${color.hex}`}
-                        title={`Evitar ${color.name}`}
-                      >
-                        <span
-                          class="absolute left-1/2 top-1/2 h-px w-[130%] -translate-x-1/2 -translate-y-1/2 rotate-45 bg-ivory/80"
-                          aria-hidden="true"
-                        />
-                      </span>
-                      <span class="text-center text-[0.48rem] uppercase leading-tight tracking-[0.12em] text-warm/55">
-                        {color.name}
-                      </span>
-                    </li>
-                  ))
-                }
-              </ul>
-            </div>
+            <button
+              type="button"
+              class="btn-outline !px-4 !py-2.5 !text-[0.56rem]"
+              data-download-ics
+              data-ics-title={gcalTitle}
+              data-ics-start={toGCalStamp(startDate)}
+              data-ics-end={toGCalStamp(endDate)}
+              data-ics-location={gcalLocation}
+              data-ics-description={gcalDetails}
+            >
+              <Download size={13} stroke-width={1.6} aria-hidden="true" />
+              Archivo .ics
+            </button>
+
+            <button
+              type="button"
+              class="btn-outline !px-4 !py-2.5 !text-[0.56rem]"
+              data-share-invite
+              data-share-title={gcalTitle}
+              data-share-text={`${event.kicker} — ${event.dateLabel}, ${event.timeLabel} en ${gcalLocation}.`}
+            >
+              <Share2 size={13} stroke-width={1.6} aria-hidden="true" />
+              <span data-share-label>Compartir</span>
+            </button>
           </div>
         </div>
       </article>
     </div>
   </div>
 </section>
+
+<script>
+  const icsButton = document.querySelector<HTMLButtonElement>('[data-download-ics]');
+  if (icsButton) {
+    icsButton.addEventListener('click', () => {
+      const title = icsButton.dataset.icsTitle ?? 'Mi Graduación';
+      const dtStart = icsButton.dataset.icsStart ?? '';
+      const dtEnd = icsButton.dataset.icsEnd ?? '';
+      const location = icsButton.dataset.icsLocation ?? '';
+      const description = icsButton.dataset.icsDescription ?? '';
+
+      const escapeIcs = (value: string): string =>
+        value.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Proyecto Invitacion//Graduacion 2026//ES',
+        'BEGIN:VEVENT',
+        `UID:graduacion-2026-${Date.now()}@invitacion`,
+        `DTSTAMP:${dtStart}`,
+        `DTSTART:${dtStart}`,
+        `DTEND:${dtEnd}`,
+        `SUMMARY:${escapeIcs(title)}`,
+        `LOCATION:${escapeIcs(location)}`,
+        `DESCRIPTION:${escapeIcs(description)}`,
+        'END:VEVENT',
+        'END:VCALENDAR',
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'invitacion-graduacion-2026.ics';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    });
+  }
+
+  const shareButton = document.querySelector<HTMLButtonElement>('[data-share-invite]');
+  if (shareButton) {
+    const label = shareButton.querySelector<HTMLElement>('[data-share-label]');
+    shareButton.addEventListener('click', async () => {
+      const title = shareButton.dataset.shareTitle ?? document.title;
+      const text = shareButton.dataset.shareText ?? '';
+      const url = window.location.href;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text, url });
+          return;
+        } catch {
+          // Usuario canceló el diálogo nativo
+          return;
+        }
+      }
+
+      if (navigator.clipboard) {
+        try {
+          await navigator.clipboard.writeText(url);
+          if (label) {
+            const prev = label.textContent;
+            label.textContent = 'Enlace copiado';
+            window.setTimeout(() => {
+              label.textContent = prev;
+            }, 2200);
+          }
+        } catch {
+          // Ignorar si el navegador bloquea portapapeles
+        }
+      }
+    });
+  }
+</script>

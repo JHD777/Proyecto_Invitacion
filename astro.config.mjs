@@ -19,7 +19,7 @@ import path from 'node:path';
  *    → site: 'https://TU_USUARIO.github.io' y base: '/'
  * ─────────────────────────────────────────────────────────────────────────────
  */
-const GITHUB_USER = 'TU_USUARIO'; // ← cambia esto por tu usuario de GitHub
+const GITHUB_USER = 'jhd777'; // ← tu usuario de GitHub
 const REPO_NAME = 'Proyecto_Invitacion'; // ← cambia esto si renombras el repo
 
 export default defineConfig({

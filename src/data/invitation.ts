@@ -183,80 +183,64 @@ export interface InvitationData {
 
 export const invitation: InvitationData = {
   meta: {
-    title: 'Nombre y Apellido del Estudiante · Mi Graduación 2026',
+    title: 'Mi Graduación 2026 · Promoción CELANS · Col. Nac. Manuel María Caballero',
     description:
-      'Estás invitado a celebrar mi graduación de bachiller. Acompáñame en la ceremonia y en la cena de celebración. Confirma tu asistencia.',
+      'Con inmensa alegría te invito a celebrar mi graduación como Bachiller — Promoción CELANS 2026, Colegio Nacional Manuel María Caballero. Viernes 25 de diciembre, 09:00 hrs en el Coliseo Yamil Anas de Vallegrande.',
     ogImage: '/images/og-cover.jpg',
     ogImageAlt:
-      'Invitación de graduación de Nombre y Apellido del Estudiante',
-    themeColor: '#090B10',
+      'Invitación de graduación — Promoción CELANS 2026, Colegio Nacional Manuel María Caballero',
+    themeColor: '#070709',
     locale: 'es_BO',
-    author: 'Nombre y Apellido del Estudiante',
+    author: 'Promoción CELANS 2026',
   },
 
   bachiller: {
-    fullName: 'Nombre y Apellido del Estudiante',
-    initials: 'J.P.',
+    fullName: 'Nombre del Bachiller', // ← reemplaza por tu nombre cuando lo publiques
+    initials: '2026', // ← reemplaza por tus iniciales, ej. "J.P."
     year: 2026,
     photo: {
       src: '/images/bachiller.jpg',
       alt: 'Retrato del bachiller para su invitación de graduación',
     },
     invitation:
-      'Hay pasos que se dan en compañía. Este es uno de ellos, y quiero compartirlo contigo.',
-    signature: 'Con cariño, J.P.',
+      'Cada esfuerzo, cada madrugada y cada sueño compartido hoy florecen en este logro. Quiero celebrar contigo el inicio de una nueva etapa.',
+    signature: 'Con cariño y gratitud',
   },
 
   school: {
-    name: 'Colegio Ejemplo',
-    monogram: 'CE',
+    name: 'Colegio Nacional Manuel María Caballero',
+    monogram: 'MMC',
     logo: {
       src: '/images/logo-colegio.png',
-      alt: 'Escudo del Colegio Ejemplo',
+      alt: 'Escudo del Colegio Nacional Manuel María Caballero — Vallegrande',
     },
-    motto: 'Formando carácter, inspirando futuro',
+    motto: 'Promoción CELANS 2026 · Vallegrande, Santa Cruz',
   },
 
   event: {
-    kicker: 'Graduación Bachiller 2026',
+    kicker: 'Promoción CELANS · Bachiller 2026',
     title: 'Mi Graduación',
-    // Sábado 19 de Diciembre de 2026, 19:00 hrs (UTC-4)
-    dateISO: '2026-12-19T19:00:00-04:00',
-    dateLabel: 'Sábado 19 de Diciembre de 2026',
-    dateShort: '19 · 12 · 2026',
-    timeLabel: '19:00 hrs',
-    dayLabel: 'Sábado',
+    // Viernes 25 de Diciembre de 2026, 09:00 hrs (Bolivia UTC-4)
+    dateISO: '2026-12-25T09:00:00-04:00',
+    dateLabel: 'Viernes 25 de Diciembre de 2026',
+    dateShort: '25 · 12 · 2026',
+    timeLabel: '09:00 hrs',
+    dayLabel: 'Viernes',
     blocks: [
       {
         label: 'Acto Académico',
         title: 'Ceremonia de Graduación',
-        time: '19:00 hrs',
+        time: '09:00 hrs',
         description:
-          'Entrega de diplomas, palabras de despedida y la foto oficial con mi familia.',
+          'Entrega de diplomas de bachiller, palabras de despedida de la Promoción CELANS 2026 y fotografía oficial junto a mi familia.',
         icon: 'ceremony',
         venue: {
-          name: 'Auditorio del Colegio Ejemplo',
-          address: 'Av. Principal #123',
-          city: 'Zona Central',
+          name: 'Coliseo Yamil Anas',
+          address: 'Vallegrande',
+          city: 'Santa Cruz, Bolivia',
           mapsUrl:
-            'https://www.google.com/maps/search/?api=1&query=Auditorio+Colegio+Ejemplo+Av.+Principal+123',
-          note: 'Ingreso por la puerta principal. Te pido llegar 20 minutos antes.',
-        },
-      },
-      {
-        label: 'Recepción',
-        title: 'Cena de Celebración',
-        time: '21:30 hrs',
-        description:
-          'Cóctel de bienvenida, cena servida en mesa y brindis por esta nueva etapa.',
-        icon: 'reception',
-        venue: {
-          name: 'Salón Imperial',
-          address: 'Av. Principal #456',
-          city: 'Zona Central',
-          mapsUrl:
-            'https://www.google.com/maps/search/?api=1&query=Sal%C3%B3n+Imperial+Av.+Principal+456',
-          note: 'Estacionamiento privado disponible para los invitados.',
+            'https://www.google.com/maps/search/?api=1&query=Coliseo+Yamil+Anas+Vallegrande+Santa+Cruz+Bolivia',
+          note: 'Te agradeceré llegar unos minutos antes para ubicarte con comodidad.',
         },
       },
     ],
@@ -266,12 +250,12 @@ export const invitation: InvitationData = {
     kicker: 'Dedicatoria',
     title: 'Gracias por estar',
     paragraphs: [
-      'A mis padres, por el amor y el apoyo incondicional de cada día; por sostener mis sueños incluso cuando yo dudaba de ellos.',
-      'A mi familia y a mis amigos, por acompañarme en los años de colegio, por las risas, los consejos y por celebrar este logro como si fuera de todos.',
+      'A mis padres y a mi familia, por ser mi pilar en cada paso, por su paciencia infinita y por creer en mí incluso en los días más difíciles.',
+      'A mis profesores y compañeros de la Promoción CELANS 2026 del Colegio Nacional Manuel María Caballero, por las enseñanzas, las risas y los recuerdos que llevaré siempre en el corazón.',
     ],
     quote:
-      'Este título no es solo mío: es el resultado de todo el cariño que me trajo hasta aquí.',
-    signature: 'Con amor, J.P.',
+      'Hoy cierro un capítulo inolvidable con el orgullo de llevar conmigo el cariño de quienes hicieron posible este sueño.',
+    signature: 'Promoción CELANS 2026 · Vallegrande',
   },
 
   dressCode: {
@@ -295,42 +279,42 @@ export const invitation: InvitationData = {
   },
 
   timeline: {
-    title: 'Itinerario de la noche',
+    title: 'Itinerario de la mañana',
     subtitle: 'Programa',
     entries: [
       {
-        time: '18:40',
+        time: '08:40',
         title: 'Llegada',
         description:
-          'Bienvenida en la puerta del auditorio. Nos tomamos las primeras fotos juntos.',
+          'Recepción en el Coliseo Yamil Anas. Un momento para saludarnos y tomarnos las primeras fotos.',
         icon: 'arrival',
       },
       {
-        time: '19:00',
+        time: '09:00',
         title: 'Acto Académico',
         description:
-          'Ceremonia de graduación, entrega de diplomas y palabras de despedida.',
+          'Ingreso de la Promoción CELANS 2026, himnos y palabras de apertura de la ceremonia.',
         icon: 'ceremony',
       },
       {
-        time: '20:15',
-        title: 'Brindis',
+        time: '10:00',
+        title: 'Entrega de Diplomas',
         description:
-          'Salida hacia el salón y brindis de honor con espumante.',
+          'Proclamación de bachilleres del Colegio Nacional Manuel María Caballero y entrega de reconocimientos.',
         icon: 'toast',
       },
       {
-        time: '21:30',
-        title: 'Cena',
+        time: '11:00',
+        title: 'Brindis & Fotos',
         description:
-          'Cena servida en tres tiempos, acompañada de música en vivo suave.',
+          'Brindis de honor junto a mi familia, profesores y compañeros de promoción.',
         icon: 'dinner',
       },
       {
-        time: '23:00',
-        title: 'Baile & Compartir',
+        time: '11:45',
+        title: 'Compartir',
         description:
-          'Apertura de pista, música y sobremesa hasta pasada la medianoche.',
+          'Cierre del acto y despedida con abrazos y recuerdos de este gran día.',
         icon: 'party',
       },
     ],
@@ -415,9 +399,9 @@ export const invitation: InvitationData = {
   footer: {
     quote:
       'Gracias por ser parte de este camino. Lo que hoy celebro también te pertenece.',
-    quoteAuthor: 'Bachiller 2026',
-    signature: 'Con cariño, J.P.',
-    credits: 'Invitación personal · Colegio Ejemplo',
+    quoteAuthor: 'Promoción CELANS 2026',
+    signature: 'Con cariño y gratitud',
+    credits: 'Colegio Nacional Manuel María Caballero · Vallegrande',
   },
 };
 
