@@ -1,0 +1,37 @@
+---
+/**
+ * Tarjeta de detalle del evento (glassmorphism sutil).
+ * El icono se pasa por slot para mantener el componente flexible.
+ */
+interface Props {
+  label: string;
+  class?: string;
+  delay?: number;
+}
+
+const { label, class: className = '', delay = 0 } = Astro.props;
+---
+
+<article
+  class:list={['card-glass', className]}
+  data-reveal
+  style={`--reveal-delay: ${delay}ms`}
+>
+  <div class="relative">
+    <div class="flex items-center gap-3.5">
+      <span
+        class="grid size-10 shrink-0 place-items-center rounded-full border border-gold/25 bg-gold/[0.06] text-champagne"
+        aria-hidden="true"
+      >
+        <slot name="icon" />
+      </span>
+      <p class="text-[0.52rem] font-semibold uppercase tracking-[0.34em] text-warm/65">
+        {label}
+      </p>
+    </div>
+
+    <div class="mt-4">
+      <slot />
+    </div>
+  </div>
+</article>

@@ -1,0 +1,53 @@
+---
+/**
+ * Encabezado de sección reutilizable: eyebrow + título serif + subtítulo.
+ */
+import Ornament from './Ornament.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  align?: 'center' | 'start';
+  class?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  subtitle,
+  align = 'center',
+  class: className = '',
+} = Astro.props;
+---
+
+<header
+  class:list={[
+    'flex flex-col',
+    align === 'center' ? 'items-center text-center' : 'items-start text-left',
+    className,
+  ]}
+  data-reveal
+>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h2
+    class:list={[
+      'mt-4 text-[1.9rem] leading-[1.1] tracking-[0.005em] text-ivory sm:text-4xl md:text-[2.9rem]',
+    ]}
+  >
+    {title}
+  </h2>
+  {
+    subtitle && (
+      <p
+        class:list={[
+          'mt-4 max-w-xl text-[0.86rem] leading-relaxed text-warm/85 sm:text-[0.92rem]',
+          align === 'center' ? 'mx-auto' : '',
+        ]}
+      >
+        {subtitle}
+      </p>
+    )
+  }
+  <Ornament class="mt-6" align={align} tone="soft" />
+</header>

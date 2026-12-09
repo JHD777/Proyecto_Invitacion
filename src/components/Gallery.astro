@@ -1,0 +1,114 @@
+---
+/**
+ * Galería editorial tipo masonry + enlaces externos (álbum, playlist…).
+ * Para añadir una nueva foto basta con agregarla a `gallery.items` en
+ * src/data/invitation.ts y subir el archivo a public/images/.
+ */
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import { invitation } from '../data/invitation';
+import ExternalLinkIcon from './ExternalLinkIcon.astro';
+import ImageFrame from './ImageFrame.astro';
+import SectionHeading from './SectionHeading.astro';
+
+const { gallery } = invitation;
+
+const ratioClass: Record<string, string> = {
+  portrait: 'aspect-[3/4]',
+  tall: 'aspect-[2/3]',
+  square: 'aspect-square',
+  landscape: 'aspect-[4/3]',
+};
+---
+
+<section id="galeria" class="section">
+  <div class="shell">
+    <SectionHeading
+      eyebrow={gallery.subtitle}
+      title={gallery.title}
+      subtitle="Pequeños instantes que me trajeron hasta aquí. Desliza y recuérdalos conmigo."
+    />
+
+    <div
+      class="mt-12 columns-2 gap-3 [column-fill:balance] sm:gap-4 lg:columns-3"
+    >
+      {
+        gallery.items.map((item, index) => (
+          <figure
+            class="group relative mb-3 break-inside-avoid overflow-hidden rounded-lg border border-white/[0.07] sm:mb-4"
+            data-reveal
+            style={`--reveal-delay: ${(index % 3) * 80}ms`}
+          >
+            <ImageFrame
+              src={item.src}
+              alt={item.alt}
+              class={`w-full ${ratioClass[item.ratio] ?? 'aspect-[3/4]'}`}
+              imgClass="transition-transform duration-[1200ms] ease-out group-hover:scale-[1.045]"
+              sizes="(max-width: 640px) 50vw, 33vw"
+            />
+            <span
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090b10]/85 via-[#090b10]/10 to-transparent"
+              aria-hidden="true"
+            />
+            <figcaption
+              class="pointer-events-none absolute inset-x-0 bottom-0 p-3 sm:p-4"
+            >
+              <span class="block text-[0.52rem] uppercase tracking-[0.24em] text-ivory/85">
+                {item.caption}
+              </span>
+            </figcaption>
+            <span
+              class="pointer-events-none absolute inset-0 rounded-lg border border-gold/0 transition-colors duration-700 group-hover:border-gold/25"
+              aria-hidden="true"
+            />
+          </figure>
+        ))
+      }
+    </div>
+
+    <!-- Enlaces externos / extras -->
+    {
+      gallery.externalLinks.length > 0 && (
+        <div class="mt-10 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-4">
+          {gallery.externalLinks.map((link, index) => (
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card-glass group flex items-center gap-4 !p-5"
+              data-reveal
+              style={`--reveal-delay: ${index * 90}ms`}
+            >
+              <span
+                class="grid size-11 shrink-0 place-items-center rounded-full border border-gold/25 bg-gold/[0.06] text-champagne"
+                aria-hidden="true"
+              >
+                <ExternalLinkIcon icon={link.icon} />
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block font-display text-lg leading-tight text-ivory">
+                  {link.label}
+                </span>
+                <span class="mt-0.5 block text-[0.72rem] leading-relaxed text-warm/70">
+                  {link.description}
+                </span>
+              </span>
+              <ArrowUpRight
+                size={15}
+                stroke-width={1.4}
+                class="shrink-0 text-champagne/60 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </a>
+          ))}
+        </div>
+      )
+    }
+
+    <p
+      class="mt-8 text-center text-[0.58rem] uppercase tracking-[0.26em] text-warm/60"
+      data-reveal
+    >
+      {gallery.shareNote}
+    </p>
+  </div>
+</section>

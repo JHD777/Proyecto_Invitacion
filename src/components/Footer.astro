@@ -1,0 +1,57 @@
+---
+/**
+ * Cierre editorial: cita, logo discreto y año de graduación.
+ */
+import { invitation } from '../data/invitation';
+import GoldDust from './GoldDust.astro';
+import ImageFrame from './ImageFrame.astro';
+import Ornament from './Ornament.astro';
+
+const { footer, school, bachiller } = invitation;
+---
+
+<footer class="relative overflow-hidden border-t border-gold/10 pt-14 sm:pt-16">
+  <GoldDust count={12} seed={29} class="opacity-60" />
+
+  <div class="shell relative pb-9">
+    <Ornament tone="soft" />
+
+    <blockquote
+      class="mx-auto mt-8 max-w-xl text-center font-display text-[1.3rem] italic leading-relaxed text-ivory/85 sm:text-[1.6rem]"
+      data-reveal
+    >
+      “{footer.quote}”
+    </blockquote>
+
+    <p class="mt-4 text-center text-[0.54rem] uppercase tracking-[0.32em] text-warm/60">
+      — {footer.quoteAuthor}
+    </p>
+
+    <div class="mt-12 flex flex-col items-center gap-4 sm:mt-14">
+      <ImageFrame
+        src={school.logo.src}
+        alt={school.logo.alt}
+        monogram={school.monogram}
+        class="size-12 rounded-full border border-gold/20 bg-[#0a0d14]"
+        imgClass="object-contain bg-[#0a0d14] p-1.5"
+      />
+      <p class="font-display text-base tracking-wide text-ivory/70">
+        {school.name}
+      </p>
+      <p class="text-[0.5rem] uppercase tracking-[0.3em] text-warm/50">
+        {school.motto}
+      </p>
+    </div>
+
+    <div class="hairline mt-10 opacity-60"></div>
+
+    <div
+      class="mt-6 flex flex-col items-center justify-between gap-2.5 text-center text-[0.52rem] uppercase tracking-[0.22em] text-warm/50 sm:flex-row sm:text-left"
+    >
+      <p>© {bachiller.year} · {footer.credits}</p>
+      <p class="italic normal-case tracking-[0.12em] text-warm/55">
+        {bachiller.signature}
+      </p>
+    </div>
+  </div>
+</footer>

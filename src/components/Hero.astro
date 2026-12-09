@@ -1,0 +1,215 @@
+---
+/**
+ * Hero editorial de la invitación personal de graduación.
+ * Escudo del colegio discreto, etiqueta "Graduación Bachiller 2026", el nombre
+ * del bachiller como protagonista, su retrato enmarcado y la frase personal.
+ */
+import ArrowDown from '@lucide/astro/icons/arrow-down';
+import Calendar from '@lucide/astro/icons/calendar';
+import ChevronDown from '@lucide/astro/icons/chevron-down';
+import Clock from '@lucide/astro/icons/clock';
+import MapPin from '@lucide/astro/icons/map-pin';
+import { invitation } from '../data/invitation';
+import GoldDust from './GoldDust.astro';
+import ImageFrame from './ImageFrame.astro';
+import Ornament from './Ornament.astro';
+
+const { school, bachiller, event } = invitation;
+
+const reception = event.blocks[1] ?? event.blocks[0];
+---
+
+<section
+  id="inicio"
+  class="relative overflow-hidden pb-14 pt-8 sm:pb-20 sm:pt-12"
+>
+  <GoldDust count={16} seed={3} class="opacity-70" />
+  <div
+    class="pointer-events-none absolute inset-x-0 top-0 h-[40rem] bg-[radial-gradient(55%_45%_at_50%_0%,rgba(212,175,55,0.16),transparent_72%)]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="shell relative">
+    <!-- Colegio -->
+    <div class="flex items-center justify-center gap-3 sm:gap-5" data-reveal>
+      <span
+        class="h-px w-6 bg-gradient-to-r from-transparent to-gold/40 sm:w-12"
+      ></span>
+
+      <div class="flex items-center gap-3">
+        <ImageFrame
+          src={school.logo.src}
+          alt={school.logo.alt}
+          monogram={school.monogram}
+          loading="eager"
+          fetchpriority="high"
+          class="size-11 rounded-full border border-gold/25 bg-[#0a0d14] sm:size-12"
+          imgClass="object-contain bg-[#0a0d14] p-1.5"
+        />
+        <div class="text-left leading-tight">
+          <p
+            class="font-display text-[0.98rem] tracking-wide text-ivory/90 sm:text-lg"
+          >
+            {school.name}
+          </p>
+          <p
+            class="mt-0.5 hidden text-[0.5rem] uppercase tracking-[0.34em] text-warm/55 sm:block"
+          >
+            {school.motto}
+          </p>
+        </div>
+      </div>
+
+      <span
+        class="h-px w-6 bg-gradient-to-l from-transparent to-gold/40 sm:w-12"
+      ></span>
+    </div>
+
+    <div class="hero-grid mt-11 sm:mt-14 lg:mt-12">
+      <!-- Nombre del bachiller -->
+      <div class="hero-title text-center lg:text-left" data-reveal>
+        <p class="eyebrow">{event.kicker}</p>
+
+        <h1
+          class="mt-5 font-display text-[clamp(2rem,8.7vw,2.75rem)] leading-[1.02] tracking-[-0.005em] text-ivory sm:text-[3.1rem] lg:text-[3.5rem]"
+        >
+          {bachiller.fullName}
+        </h1>
+
+        <p
+          class="mt-3 font-display text-[1.35rem] italic leading-tight text-champagne/90 sm:text-3xl lg:text-[2rem]"
+        >
+          <span class="gold-text">{event.title}</span>
+        </p>
+
+        <Ornament class="mt-6 lg:justify-start" tone="soft" />
+      </div>
+
+      <!-- Retrato principal -->
+      <figure
+        class="hero-photo mx-auto w-full max-w-[20rem] sm:max-w-[22rem] lg:max-w-[23rem]"
+        data-reveal
+        style="--reveal-delay: 120ms"
+      >
+        <div class="frame">
+          <span class="corner -left-[5px] -top-[5px] border-l border-t"></span>
+          <span class="corner -right-[5px] -top-[5px] border-r border-t"></span>
+          <span class="corner -bottom-[5px] -left-[5px] border-b border-l"
+          ></span>
+          <span class="corner -bottom-[5px] -right-[5px] border-b border-r"
+          ></span>
+
+          <div class="frame-inner">
+            <ImageFrame
+              src={bachiller.photo.src}
+              alt={bachiller.photo.alt}
+              label="Retrato del bachiller"
+              monogram={bachiller.initials}
+              loading="eager"
+              fetchpriority="high"
+              class="aspect-[3/4] w-full"
+              imgClass="object-cover"
+            />
+
+            <!-- Velo para dar profundidad -->
+            <span
+              class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#090b10]/25 via-transparent to-[#090b10]/55"
+              aria-hidden="true"></span>
+
+            <!-- Placa de identificación -->
+            <figcaption
+              class="absolute inset-x-3 bottom-3 border border-gold/20 bg-[#090b10]/70 px-4 py-3 text-center backdrop-blur-md sm:inset-x-4 sm:bottom-4"
+            >
+              <p class="font-display text-lg leading-tight text-ivory sm:text-xl">
+                {bachiller.initials}
+              </p>
+              <p
+                class="mt-1 text-[0.5rem] uppercase tracking-[0.3em] text-champagne/70"
+              >
+                Bachiller {bachiller.year} · {school.name}
+              </p>
+            </figcaption>
+          </div>
+        </div>
+      </figure>
+
+      <!-- Frase personal -->
+      <div
+        class="hero-quote mx-auto max-w-xl text-center lg:mx-0 lg:max-w-lg lg:text-left"
+        data-reveal
+        style="--reveal-delay: 60ms"
+      >
+        <blockquote
+          class="font-display text-[1.35rem] italic leading-snug text-ivory/85 sm:text-[1.6rem] lg:text-[1.7rem]"
+        >
+          “{bachiller.invitation}”
+        </blockquote>
+      </div>
+
+      <!-- Fecha + accesos -->
+      <div
+        class="hero-actions text-center lg:text-left"
+        data-reveal
+        style="--reveal-delay: 120ms"
+      >
+        <div
+          class="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-[0.58rem] uppercase tracking-[0.26em] text-warm/75 sm:text-[0.64rem] lg:justify-start"
+        >
+          <span class="inline-flex items-center gap-2">
+            <Calendar
+              size={13}
+              stroke-width={1.4}
+              class="text-champagne/70"
+              aria-hidden="true"
+            />
+            {event.dateShort}
+          </span>
+          <span class="hidden h-3 w-px bg-gold/25 sm:block" aria-hidden="true"
+          ></span>
+          <span class="inline-flex items-center gap-2">
+            <Clock
+              size={13}
+              stroke-width={1.4}
+              class="text-champagne/70"
+              aria-hidden="true"
+            />
+            {event.blocks[0]?.time ?? event.timeLabel}
+          </span>
+          <span class="hidden h-3 w-px bg-gold/25 sm:block" aria-hidden="true"
+          ></span>
+          <span class="inline-flex items-center gap-2">
+            <MapPin
+              size={13}
+              stroke-width={1.4}
+              class="text-champagne/70"
+              aria-hidden="true"
+            />
+            {reception?.venue.name ?? ''}
+          </span>
+        </div>
+
+        <div
+          class="mt-8 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center sm:justify-center sm:gap-4 lg:justify-start"
+        >
+          <a href="#rsvp" class="btn-gold">
+            Confirmar asistencia
+            <ArrowDown size={15} stroke-width={1.6} aria-hidden="true" />
+          </a>
+          <a href="#detalles" class="btn-outline">Ver detalles</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Indicador de scroll -->
+    <div class="mt-8 flex justify-center lg:mt-10" aria-hidden="true">
+      <span class="inline-flex flex-col items-center gap-1 text-champagne/45">
+        <ChevronDown
+          size={16}
+          stroke-width={1.2}
+          class="animate-[bounce_3.2s_ease-in-out_infinite]"
+        />
+      </span>
+    </div>
+  </div>
+</section>

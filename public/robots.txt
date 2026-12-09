@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# La imagen de vista previa y las fotos son públicas.
+Allow: /images/

@@ -1,0 +1,169 @@
+---
+/**
+ * Detalles del evento: Acto Académico y Recepción/Celebración (cada uno con su
+ * lugar, hora, dirección y enlace a Google Maps) + Código de vestimenta.
+ */
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Clock from '@lucide/astro/icons/clock';
+import GraduationCap from '@lucide/astro/icons/graduation-cap';
+import Shirt from '@lucide/astro/icons/shirt';
+import Wine from '@lucide/astro/icons/wine';
+import { invitation } from '../data/invitation';
+import DetailCard from './DetailCard.astro';
+import SectionHeading from './SectionHeading.astro';
+
+const { event, dressCode } = invitation;
+---
+
+<section id="detalles" class="section">
+  <div class="shell">
+    <SectionHeading
+      eyebrow="Detalles"
+      title="Dónde y cuándo"
+      subtitle={`${event.dateLabel}. Dos momentos, un mismo motivo: celebrar juntos el final de una etapa.`}
+    />
+
+    <div class="mt-12 grid gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-5">
+      {
+        event.blocks.map((block, index) => (
+          <DetailCard label={block.label} delay={index * 90}>
+            <Fragment slot="icon">
+              {block.icon === 'ceremony' ? (
+                <GraduationCap size={18} stroke-width={1.35} />
+              ) : (
+                <Wine size={18} stroke-width={1.35} />
+              )}
+            </Fragment>
+
+            <h3 class="mt-2.5 font-display text-[1.4rem] leading-tight text-ivory sm:text-2xl">
+              {block.title}
+            </h3>
+
+            <span class="mt-3 inline-flex items-center gap-1.5 rounded-full border border-gold/25 bg-gold/[0.06] px-3 py-1 text-[0.54rem] uppercase tracking-[0.22em] text-champagne/90">
+              <Clock size={11} stroke-width={1.5} aria-hidden="true" />
+              {event.dateShort} · {block.time}
+            </span>
+
+            <p class="mt-3 text-[0.8rem] leading-relaxed text-warm/80">
+              {block.description}
+            </p>
+
+            <div class="mt-4 border-t border-gold/10 pt-4">
+              <p class="font-display text-lg leading-tight text-ivory/90">
+                {block.venue.name}
+              </p>
+              <p class="mt-1 text-[0.78rem] leading-relaxed text-warm/70">
+                {block.venue.address}
+                <span class="block text-warm/50">{block.venue.city}</span>
+              </p>
+
+              <a
+                href={block.venue.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline mt-3.5 !px-5 !py-2.5 !text-[0.58rem]"
+              >
+                Cómo llegar
+                <ArrowUpRight size={13} stroke-width={1.6} aria-hidden="true" />
+              </a>
+
+              <p class="mt-3 text-[0.68rem] italic leading-relaxed text-champagne/55">
+                {block.venue.note}
+              </p>
+            </div>
+          </DetailCard>
+        ))
+      }
+
+      <!-- Código de vestimenta -->
+      <article
+        class="card-glass sm:col-span-2"
+        data-reveal
+        style="--reveal-delay: 60ms"
+      >
+        <div
+          class="relative grid gap-8 sm:grid-cols-[1.05fr_1fr] sm:gap-10 sm:p-2"
+        >
+          <div>
+            <div class="flex items-center gap-4">
+              <span
+                class="grid size-11 shrink-0 place-items-center rounded-full border border-gold/25 bg-gold/[0.06] text-champagne"
+                aria-hidden="true"
+              >
+                <Shirt size={18} stroke-width={1.35} />
+              </span>
+              <div>
+                <p class="text-[0.52rem] font-semibold uppercase tracking-[0.34em] text-warm/60">
+                  {dressCode.subtitle}
+                </p>
+                <h3 class="mt-1 font-display text-2xl leading-tight text-ivory sm:text-[1.75rem]">
+                  {dressCode.title}
+                </h3>
+              </div>
+            </div>
+
+            <p class="mt-5 text-[0.8rem] leading-relaxed text-warm/80">
+              {dressCode.description}
+            </p>
+
+            <div class="mt-5 border-t border-gold/10 pt-4">
+              <p class="text-[0.68rem] uppercase leading-relaxed tracking-[0.2em] text-champagne/60">
+                A evitar
+              </p>
+              <p class="mt-2 text-[0.74rem] leading-relaxed text-warm/70">
+                {dressCode.avoidNote}
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            <div>
+              <p class="label">Paleta sugerida</p>
+              <ul class="flex flex-wrap gap-x-4 gap-y-4">
+                {
+                  dressCode.suggested.map((color) => (
+                    <li class="flex w-14 flex-col items-center gap-2">
+                      <span
+                        class="block size-9 rounded-full border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_6px_18px_-6px_rgba(0,0,0,0.9)]"
+                        style={`background-color:${color.hex}`}
+                        title={color.name}
+                      />
+                      <span class="text-center text-[0.48rem] uppercase leading-tight tracking-[0.12em] text-warm/65">
+                        {color.name}
+                      </span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+
+            <div>
+              <p class="label">Evitar</p>
+              <ul class="flex flex-wrap gap-x-4 gap-y-4">
+                {
+                  dressCode.avoid.map((color) => (
+                    <li class="flex w-14 flex-col items-center gap-2">
+                      <span
+                        class="relative block size-9 rounded-full border border-white/15"
+                        style={`background-color:${color.hex}`}
+                        title={`Evitar ${color.name}`}
+                      >
+                        <span
+                          class="absolute left-1/2 top-1/2 h-px w-[130%] -translate-x-1/2 -translate-y-1/2 rotate-45 bg-ivory/80"
+                          aria-hidden="true"
+                        />
+                      </span>
+                      <span class="text-center text-[0.48rem] uppercase leading-tight tracking-[0.12em] text-warm/55">
+                        {color.name}
+                      </span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

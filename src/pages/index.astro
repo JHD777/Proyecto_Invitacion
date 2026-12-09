@@ -1,0 +1,69 @@
+---
+/**
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  INVITACIÓN PERSONAL DE GRADUACIÓN · Composición de secciones
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  El orden de las secciones se controla aquí. Para añadir una sección nueva
+ *  (sobre de regalos, video, QR de ubicación, playlist embebida…):
+ *
+ *    1. Crea `src/components/NombreSeccion.astro`.
+ *    2. Lee sus datos desde `src/data/invitation.ts`.
+ *    3. Impórtalo y colócalo donde quieras dentro de <main>.
+ *
+ *   Ejemplo:
+ *     import GiftEnvelope from '../components/GiftEnvelope.astro';
+ *     …
+ *     <GiftEnvelope />
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+import Countdown from '../components/Countdown.astro';
+import Dedication from '../components/Dedication.astro';
+import EventDetails from '../components/EventDetails.astro';
+import Footer from '../components/Footer.astro';
+import Gallery from '../components/Gallery.astro';
+import Hero from '../components/Hero.astro';
+import RsvpSection from '../components/RsvpSection.astro';
+import Timeline from '../components/Timeline.astro';
+import WelcomeOverlay from '../components/WelcomeOverlay.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+  <!-- 1 · Pantalla de bienvenida (sello con iniciales + abrir invitación) -->
+  <WelcomeOverlay />
+
+  <main id="contenido" tabindex="-1" class="relative outline-none">
+    <!-- 2 · Hero: nombre del bachiller y retrato -->
+    <Hero />
+
+    <!-- 3 · Dedicatoria a padres, familia y amigos -->
+    <Dedication />
+
+    <!-- 4 · Cuenta regresiva -->
+    <Countdown />
+
+    <!-- 5 · Acto académico, recepción y dress code -->
+    <EventDetails />
+
+    <!-- 6 · Itinerario de la celebración -->
+    <Timeline />
+
+    <!-- 7 · Galería de recuerdos + enlaces externos -->
+    <Gallery />
+
+    <!-- 8 · Confirmación de asistencia (WhatsApp) -->
+    <RsvpSection />
+
+    <!--
+      ─── SECCIONES FUTURAS ────────────────────────────────────────────────
+      <GiftEnvelope />   Sobre / lista de regalos
+      <VideoMemories />  Video de recuerdos embebido
+      <LocationQr />     QR con la ubicación de cada evento
+      <SpotifyEmbed />   Playlist embebida
+      ──────────────────────────────────────────────────────────────────────
+    -->
+  </main>
+
+  <!-- 9 · Footer con la firma personal -->
+  <Footer />
+</Layout>

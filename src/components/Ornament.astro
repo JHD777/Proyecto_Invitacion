@@ -1,0 +1,44 @@
+---
+/**
+ * Ornamento divisor: línea fina · rombo dorado · línea fina.
+ * Se usa bajo títulos y en el footer para dar ritmo editorial.
+ */
+interface Props {
+  class?: string;
+  align?: 'center' | 'start';
+  tone?: 'gold' | 'soft';
+}
+
+const { class: className = '', align = 'center', tone = 'gold' } = Astro.props;
+
+const line =
+  tone === 'gold'
+    ? 'from-transparent to-gold/60'
+    : 'from-transparent to-gold/30';
+const diamond = tone === 'gold' ? 'text-champagne' : 'text-champagne/55';
+---
+
+<div
+  class:list={[
+    'flex items-center gap-3',
+    align === 'center' ? 'justify-center' : 'justify-start',
+    className,
+  ]}
+  aria-hidden="true"
+>
+  <span class:list={['h-px w-12 bg-gradient-to-r sm:w-16', line]}></span>
+  <svg
+    class:list={['size-[9px] shrink-0', diamond]}
+    viewBox="0 0 10 10"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M5 0.75 L9.25 5 L5 9.25 L0.75 5 Z"
+      stroke="currentColor"
+      stroke-width="1"
+    ></path>
+    <circle cx="5" cy="5" r="1" fill="currentColor"></circle>
+  </svg>
+  <span class:list={['h-px w-12 bg-gradient-to-l sm:w-16', line]}></span>
+</div>

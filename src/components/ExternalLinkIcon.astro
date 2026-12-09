@@ -1,0 +1,24 @@
+---
+/**
+ * Iconos para enlaces externos (álbum, playlist, video, mesa de regalos, mapa).
+ * Añadir un nuevo tipo = añadir un caso aquí y en `ExternalLinkIcon`.
+ */
+import Camera from '@lucide/astro/icons/camera';
+import FileMusic from '@lucide/astro/icons/file-music';
+import Gift from '@lucide/astro/icons/gift';
+import MapPin from '@lucide/astro/icons/map-pin';
+import Play from '@lucide/astro/icons/play';
+import type { ExternalLinkIcon } from '../data/invitation';
+
+interface Props {
+  icon: ExternalLinkIcon;
+}
+
+const { icon } = Astro.props;
+---
+
+{icon === 'album' && <Camera size={18} stroke-width={1.35} />}
+{icon === 'playlist' && <FileMusic size={18} stroke-width={1.35} />}
+{icon === 'video' && <Play size={18} stroke-width={1.35} />}
+{icon === 'gift' && <Gift size={18} stroke-width={1.35} />}
+{icon === 'map' && <MapPin size={18} stroke-width={1.35} />}

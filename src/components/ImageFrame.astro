@@ -1,0 +1,85 @@
+---
+/**
+ * Marco de imagen con fallback elegante.
+ * Si la foto aún no existe (o falla su carga), se muestra un placeholder
+ * estilizado con monograma dorado en lugar de un icono roto.
+ */
+import { asset } from '../lib/asset';
+
+interface Props {
+  src: string;
+  alt: string;
+  class?: string;
+  imgClass?: string;
+  /** Texto del placeholder, ej. "Retrato del bachiller" */
+  label?: string;
+  /** Monograma del placeholder, ej. "CE" */
+  monogram?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  sizes?: string;
+}
+
+const {
+  src,
+  alt,
+  class: className = '',
+  imgClass = '',
+  label = '',
+  monogram = '',
+  loading = 'lazy',
+  fetchpriority = 'auto',
+  sizes,
+} = Astro.props;
+---
+
+<div
+  class:list={['relative isolate overflow-hidden bg-night', className]}
+>
+  <!-- Placeholder (visible solo mientras la imagen no carga) -->
+  <div
+    class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[radial-gradient(120%_100%_at_50%_0%,#1a2233_0%,#111622_45%,#090b10_100%)] px-4 text-center"
+    aria-hidden="true"
+  >
+    <span class="absolute inset-2.5 border border-gold/15"></span>
+    <span class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent"></span>
+    <svg
+      class="size-6 text-gold/45"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="0.9"
+    >
+      <path d="M12 2.5 21.5 12 12 21.5 2.5 12Z"></path>
+      <circle cx="12" cy="12" r="2.6"></circle>
+    </svg>
+    {
+      monogram && (
+        <span class="font-display text-3xl leading-none tracking-[0.18em] text-champagne/70">
+          {monogram}
+        </span>
+      )
+    }
+    {
+      label && (
+        <span class="max-w-[14rem] font-sans text-[0.52rem] uppercase tracking-[0.32em] text-warm/50">
+          {label}
+        </span>
+      )
+    }
+  </div>
+
+  <img
+    src={asset(src)}
+    alt={alt}
+    loading={loading}
+    decoding="async"
+    fetchpriority={fetchpriority}
+    sizes={sizes}
+    class:list={[
+      'relative h-full w-full object-cover transition-opacity duration-700',
+      imgClass,
+    ]}
+    data-image
+  />
+</div>

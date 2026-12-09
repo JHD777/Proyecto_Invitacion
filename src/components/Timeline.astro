@@ -1,0 +1,38 @@
+---
+/**
+ * Itinerario vertical de la noche.
+ */
+import { invitation } from '../data/invitation';
+import SectionHeading from './SectionHeading.astro';
+import TimelineItem from './TimelineItem.astro';
+
+const { timeline } = invitation;
+const total = timeline.entries.length;
+---
+
+<section id="itinerario" class="section">
+  <div class="shell">
+    <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <div class="lg:sticky lg:top-16 lg:self-start">
+        <SectionHeading
+          eyebrow={timeline.subtitle}
+          title={timeline.title}
+          subtitle="Cada momento fue pensado para que disfrutemos la noche sin preocuparnos por nada."
+          align="start"
+        />
+      </div>
+
+      <ol class="relative mt-2 lg:mt-4">
+        {
+          timeline.entries.map((entry, index) => (
+            <TimelineItem
+              entry={entry}
+              isLast={index === total - 1}
+              delay={index * 70}
+            />
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,274 @@
+---
+/**
+ * Pantalla de bienvenida (sello con las iniciales del bachiller).
+ * — Se oculta con JS: sin JavaScript la invitación es visible directamente.
+ * — Al abrir, desbloquea el scroll, dispara los revelados y, si existe
+ *   /audio/music.mp3, inicia la música ambiental con su botón flotante.
+ */
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import { invitation } from '../data/invitation';
+import { asset } from '../lib/asset';
+import GoldDust from './GoldDust.astro';
+import ImageFrame from './ImageFrame.astro';
+import Ornament from './Ornament.astro';
+
+const { welcome, bachiller, event, school, music } = invitation;
+
+/**
+ * La música se detecta en tiempo de build: si `public/audio/music.mp3` no
+ * existe, el reproductor no se renderiza (ni genera peticiones 404).
+ * Al añadir el archivo hay que volver a compilar/desplegar.
+ */
+const musicAvailable =
+  music.enabled &&
+  existsSync(path.join(process.cwd(), 'public', music.src.replace(/^\/+/, '')));
+---
+
+<div
+  id="welcome-overlay"
+  class="welcome is-open px-4 py-10 sm:py-14"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="welcome-title"
+  data-music-enabled={String(musicAvailable)}
+  data-music-src={asset(music.src)}
+  data-music-volume={String(music.volume)}
+>
+  <GoldDust count={26} seed={11} class="opacity-80" />
+
+  <div class="relative my-auto w-full max-w-[25rem]">
+    <!-- Sello con las iniciales del bachiller -->
+    <div
+      class="seal relative z-10 mx-auto -mb-11 grid size-[5.6rem] place-items-center rounded-full border border-gold/40 bg-[#0a0d14] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.95),0_0_50px_-14px_rgba(212,175,55,0.45)] sm:size-24"
+    >
+      <span class="absolute inset-[5px] rounded-full border border-gold/25"></span>
+      <span
+        class="absolute inset-[10px] rounded-full border border-gold/10"
+      ></span>
+      <span
+        class="gold-text font-display text-[1.65rem] leading-none tracking-[0.08em] sm:text-[1.9rem]"
+      >
+        {bachiller.initials}
+      </span>
+    </div>
+
+    <!-- Tarjeta / sobre -->
+    <div
+      class="relative -mt-11 border border-gold/25 bg-white/[0.035] px-6 pb-9 pt-16 text-center shadow-[0_60px_140px_-70px_rgba(0,0,0,1)] backdrop-blur-md sm:px-9 sm:pb-10 sm:pt-[4.75rem]"
+    >
+      <span class="pointer-events-none absolute inset-[7px] border border-gold/10"></span>
+
+      <!-- Esquinas ornamentales -->
+      <span class="corner -left-px -top-px border-l border-t"></span>
+      <span class="corner -right-px -top-px border-r border-t"></span>
+      <span class="corner -bottom-px -left-px border-b border-l"></span>
+      <span class="corner -bottom-px -right-px border-b border-r"></span>
+
+      <!-- Solapa del sobre (ilusión de papel) -->
+      <svg
+        class="pointer-events-none absolute inset-x-0 top-0 h-20 w-full text-gold/10"
+        viewBox="0 0 400 80"
+        preserveAspectRatio="none"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M0 0 L200 64 L400 0" stroke="currentColor" stroke-width="1"
+        ></path>
+      </svg>
+
+      <!-- Colegio -->
+      <div class="flex items-center justify-center gap-2.5">
+        <ImageFrame
+          src={school.logo.src}
+          alt={school.logo.alt}
+          monogram={school.monogram}
+          loading="eager"
+          fetchpriority="high"
+          class="size-8 rounded-full border border-gold/25 bg-[#0a0d14]"
+          imgClass="object-contain bg-[#0a0d14] p-1"
+        />
+        <p class="text-[0.52rem] uppercase tracking-[0.3em] text-warm/60">
+          {school.name}
+        </p>
+      </div>
+
+      <p class="eyebrow mt-6">{welcome.eyebrow}</p>
+
+      <h1
+        id="welcome-title"
+        class="mt-4 font-display text-[clamp(1.85rem,8.2vw,2.35rem)] leading-[1.05] text-ivory"
+      >
+        {bachiller.fullName}
+      </h1>
+      <p class="mt-2 font-display text-lg italic text-champagne/85 sm:text-xl">
+        Bachiller {bachiller.year}
+      </p>
+
+      <Ornament class="mt-7" />
+
+      <p class="mt-6 text-[0.58rem] uppercase tracking-[0.34em] text-warm/70">
+        {event.dateShort} · {event.timeLabel}
+      </p>
+
+      <button
+        id="open-invitation"
+        type="button"
+        class="btn-gold mt-8 w-full"
+        aria-describedby="welcome-hint"
+      >
+        {welcome.buttonLabel}
+        <ArrowRight size={15} stroke-width={1.6} aria-hidden="true" />
+      </button>
+
+      <p
+        id="welcome-hint"
+        class="mt-6 text-[0.53rem] uppercase tracking-[0.3em] text-warm/55"
+      >
+        {welcome.hint}
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Botón flotante de música (solo si el mp3 existe en el build) -->
+{musicAvailable && (
+  <button
+    id="music-toggle"
+    type="button"
+    class="music-toggle"
+    aria-pressed="false"
+    aria-label="Reproducir música ambiental"
+    title="Música ambiental"
+  >
+    <svg
+      id="music-icon-play"
+      class="size-[15px]"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"
+        fill="currentColor"></path>
+    </svg>
+    <svg
+      id="music-icon-pause"
+      class="hidden size-[15px]"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <rect x="7" y="5" width="3.4" height="14" rx="1" fill="currentColor"></rect>
+      <rect x="13.6" y="5" width="3.4" height="14" rx="1" fill="currentColor"
+      ></rect>
+    </svg>
+  </button>
+)}
+
+<script>
+  const overlay = document.getElementById('welcome-overlay');
+  const openBtn = document.getElementById('open-invitation');
+  const musicBtn = document.getElementById('music-toggle');
+  const iconPlay = document.getElementById('music-icon-play');
+  const iconPause = document.getElementById('music-icon-pause');
+
+  const musicEnabled = overlay?.dataset.musicEnabled === 'true';
+  const musicSrc = overlay?.dataset.musicSrc ?? '';
+  const targetVolume = Math.min(
+    Math.max(Number(overlay?.dataset.musicVolume ?? '0.32') || 0.32, 0),
+    1,
+  );
+
+  let audio: HTMLAudioElement | null = null;
+  let fadeTimer = 0;
+
+  function setMusicState(playing: boolean): void {
+    if (!musicBtn) return;
+    musicBtn.setAttribute('aria-pressed', String(playing));
+    musicBtn.setAttribute(
+      'aria-label',
+      playing ? 'Silenciar música ambiental' : 'Reproducir música ambiental',
+    );
+    iconPlay?.classList.toggle('hidden', playing);
+    iconPause?.classList.toggle('hidden', !playing);
+  }
+
+  function hideMusic(): void {
+    musicBtn?.classList.remove('is-visible');
+    setMusicState(false);
+  }
+
+  async function startMusic(): Promise<void> {
+    if (!musicEnabled || !musicSrc || audio) return;
+
+    const player = new Audio(musicSrc);
+    player.loop = true;
+    player.preload = 'auto';
+    player.volume = 0;
+    player.addEventListener('error', hideMusic);
+    audio = player;
+
+    try {
+      await player.play();
+    } catch {
+      // El archivo no existe o el navegador bloqueó el autoplay.
+      hideMusic();
+      return;
+    }
+
+    musicBtn?.classList.add('is-visible');
+    setMusicState(true);
+
+    window.clearInterval(fadeTimer);
+    fadeTimer = window.setInterval(() => {
+      const next = Math.min(player.volume + targetVolume / 40, targetVolume);
+      player.volume = next;
+      if (next >= targetVolume) window.clearInterval(fadeTimer);
+    }, 60);
+  }
+
+  function openInvitation(): void {
+    if (!overlay) return;
+
+    overlay.classList.remove('is-open');
+    overlay.classList.add('is-leaving');
+    document.documentElement.classList.remove('is-locked');
+
+    window.dispatchEvent(new CustomEvent('invitation:opened'));
+    void startMusic();
+
+    window.setTimeout(() => {
+      overlay.classList.add('is-gone');
+      overlay.setAttribute('aria-hidden', 'true');
+      overlay.setAttribute('inert', '');
+    }, 1150);
+
+    const main = document.getElementById('contenido');
+    main?.focus({ preventScroll: true });
+  }
+
+  openBtn?.addEventListener('click', openInvitation);
+  openBtn?.focus({ preventScroll: true });
+
+  // Accesibilidad: Escape también abre la invitación.
+  overlay?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') openInvitation();
+  });
+
+  musicBtn?.addEventListener('click', () => {
+    if (!audio) return;
+    if (audio.paused) {
+      void audio
+        .play()
+        .then(() => setMusicState(true))
+        .catch(hideMusic);
+    } else {
+      audio.pause();
+      setMusicState(false);
+    }
+  });
+</script>
