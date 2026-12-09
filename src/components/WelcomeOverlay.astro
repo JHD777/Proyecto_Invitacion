@@ -37,8 +37,11 @@ const musicAvailable =
   data-music-volume={String(music.volume)}
 >
   <GoldDust count={26} seed={11} class="opacity-80" />
+  <div class="welcome-curtain-left" aria-hidden="true"></div>
+  <div class="welcome-curtain-right" aria-hidden="true"></div>
+  <div class="welcome-burst" aria-hidden="true"></div>
 
-  <div class="relative my-auto w-full max-w-[25rem]">
+  <div class="welcome-card-wrap relative z-10 my-auto w-full max-w-[25rem]">
     <!-- Sello con las iniciales del bachiller -->
     <div
       class="seal relative z-10 mx-auto -mb-11 grid size-[5.6rem] place-items-center rounded-full border border-gold/40 bg-[#0a0d14] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.95),0_0_50px_-14px_rgba(212,175,55,0.45)] sm:size-24"
@@ -254,26 +257,116 @@ const musicAvailable =
     canvas.height = height * dpr;
     ctx.scale(dpr, dpr);
 
-    const colors = ['#D4AF37', '#EBD073', '#F8F5EC', '#C89B2B'];
-    const particles = Array.from({ length: 56 }, () => {
-      const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;
-      const speed = 3.5 + Math.random() * 6.5;
-      return {
-        x: width * 0.5 + (Math.random() - 0.5) * 90,
-        y: height * 0.45 + (Math.random() - 0.5) * 40,
+    type ParticleKind = 'star' | 'ribbon' | 'orb';
+    interface Particle {
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      size: number;
+      rotation: number;
+      vRot: number;
+      tilt: number;
+      vTilt: number;
+      color: string;
+      kind: ParticleKind;
+      gravity: number;
+      drag: number;
+      delay: number;
+    }
+
+    const colors = ['#D4AF37', '#EBD073', '#FFF5D6', '#F8F5EC', '#C89B2B'];
+    const particles: Particle[] = [];
+
+    const pickColor = (): string =>
+      colors[Math.floor(Math.random() * colors.length)];
+
+    // 1. Explosión radial central (destellos y estrellas)
+    for (let i = 0; i < 65; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 3 + Math.random() * 10.5;
+      particles.push({
+        x: width * 0.5,
+        y: height * 0.46,
         vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 1.2,
-        size: 2.5 + Math.random() * 4,
+        vy: Math.sin(angle) * speed - 1.5,
+        size: 3 + Math.random() * 5,
         rotation: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 0.16,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        shape: Math.random() > 0.45 ? 'rect' : 'circle',
-        alpha: 1,
-      };
-    });
+        vRot: (Math.random() - 0.5) * 0.15,
+        tilt: Math.random() * Math.PI,
+        vTilt: 0.08 + Math.random() * 0.1,
+        color: pickColor(),
+        kind: i % 3 === 0 ? 'star' : i % 2 === 0 ? 'ribbon' : 'orb',
+        gravity: 0.11,
+        drag: 0.985,
+        delay: 0,
+      });
+    }
+
+    // 2. Dos cañones laterales (izquierda y derecha abajo → cubren toda la pantalla)
+    const addSideBurst = (originX: number, dir: number, delay: number): void => {
+      for (let i = 0; i < 42; i++) {
+        const angle = -Math.PI / 2 + dir * (0.22 + Math.random() * 0.72);
+        const speed = 7 + Math.random() * 11;
+        particles.push({
+          x: originX,
+          y: height * 0.92,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: 3.5 + Math.random() * 5.5,
+          rotation: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.18,
+          tilt: Math.random() * Math.PI,
+          vTilt: 0.1 + Math.random() * 0.12,
+          color: pickColor(),
+          kind: i % 4 === 0 ? 'star' : 'ribbon',
+          gravity: 0.16,
+          drag: 0.986,
+          delay,
+        });
+      }
+    };
+
+    addSideBurst(width * 0.06, 1, 140);
+    addSideBurst(width * 0.94, -1, 140);
+
+    // 3. Lluvia suave de polvo de estrellas en toda la pantalla
+    for (let i = 0; i < 45; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: -20 - Math.random() * (height * 0.35),
+        vx: (Math.random() - 0.5) * 1.4,
+        vy: 1.5 + Math.random() * 2.6,
+        size: 2.5 + Math.random() * 4.5,
+        rotation: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.06,
+        tilt: Math.random() * Math.PI,
+        vTilt: 0.05 + Math.random() * 0.06,
+        color: pickColor(),
+        kind: i % 2 === 0 ? 'star' : 'orb',
+        gravity: 0.02,
+        drag: 0.996,
+        delay: 280 + Math.random() * 450,
+      });
+    }
+
+    const drawFourPointStar = (r: number): void => {
+      const inner = r * 0.28;
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const rad = i % 2 === 0 ? r : inner;
+        const a = (i * Math.PI) / 4;
+        const px = Math.cos(a) * rad;
+        const py = Math.sin(a) * rad;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+    };
 
     const start = performance.now();
-    const duration = 2200;
+    const duration = 3300;
 
     function frame(now: number): void {
       if (!ctx) return;
@@ -281,24 +374,40 @@ const musicAvailable =
       ctx.clearRect(0, 0, width, height);
 
       for (const p of particles) {
-        p.vy += 0.14;
-        p.vx *= 0.99;
+        if (elapsed < p.delay) continue;
+        const age = elapsed - p.delay;
+        p.vy += p.gravity;
+        p.vx *= p.drag;
+        p.vy *= p.drag;
         p.x += p.vx;
         p.y += p.vy;
         p.rotation += p.vRot;
-        p.alpha = Math.max(0, 1 - Math.max(0, elapsed - 900) / (duration - 900));
+        p.tilt += p.vTilt;
+
+        const fadeOut = Math.max(
+          0,
+          1 - Math.max(0, elapsed - 1900) / (duration - 1900),
+        );
+        const fadeIn = Math.min(1, age / 140);
+        const alpha = fadeIn * fadeOut;
+        if (alpha <= 0.01) continue;
 
         ctx.save();
-        ctx.globalAlpha = p.alpha;
+        ctx.globalAlpha = alpha;
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rotation);
         ctx.fillStyle = p.color;
+        ctx.shadowColor = 'rgba(235, 208, 115, 0.55)';
+        ctx.shadowBlur = p.kind === 'star' ? 10 : 4;
 
-        if (p.shape === 'rect') {
-          ctx.fillRect(-p.size, -p.size * 0.45, p.size * 2, p.size * 0.9);
+        if (p.kind === 'star') {
+          drawFourPointStar(p.size * 1.35);
+        } else if (p.kind === 'ribbon') {
+          ctx.scale(1, Math.cos(p.tilt));
+          ctx.fillRect(-p.size * 1.15, -p.size * 0.42, p.size * 2.3, p.size * 0.84);
         } else {
           ctx.beginPath();
-          ctx.arc(0, 0, p.size * 0.55, 0, Math.PI * 2);
+          ctx.arc(0, 0, p.size * 0.5, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.restore();
