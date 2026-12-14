@@ -183,24 +183,24 @@ export interface InvitationData {
 
 export const invitation: InvitationData = {
   meta: {
-    title: 'Mi Graduación 2026 · Promoción CELANS · Col. Nac. Manuel María Caballero',
+    title: 'Alicia Espinoza Ocaña · Mi Graduación 2026 · Col. Nac. Manuel María Caballero',
     description:
-      'Con inmensa alegría te invito a celebrar mi graduación como Bachiller — Promoción CELANS 2026, Colegio Nacional Manuel María Caballero. Viernes 25 de diciembre, 09:00 hrs en el Coliseo Yamil Anas de Vallegrande.',
+      'Con inmensa alegría te invito a celebrar mi graduación como Bachiller — Alicia Espinoza Ocaña, Colegio Nacional Manuel María Caballero. Viernes 25 de diciembre, 09:00 hrs en el Coliseo Yamil Anas de Vallegrande.',
     ogImage: '/images/og-cover.jpg',
     ogImageAlt:
-      'Invitación de graduación — Promoción CELANS 2026, Colegio Nacional Manuel María Caballero',
+      'Invitación de graduación de Alicia Espinoza Ocaña — Colegio Nacional Manuel María Caballero',
     themeColor: '#070709',
     locale: 'es_BO',
-    author: 'Promoción CELANS 2026',
+    author: 'Alicia Espinoza Ocaña',
   },
 
   bachiller: {
-    fullName: 'Nombre del Bachiller', // ← reemplaza por tu nombre cuando lo publiques
-    initials: '2026', // ← reemplaza por tus iniciales, ej. "J.P."
+    fullName: 'Alicia Espinoza Ocaña',
+    initials: 'A.E.O.',
     year: 2026,
     photo: {
       src: '/images/bachiller.jpg',
-      alt: 'Retrato del bachiller para su invitación de graduación',
+      alt: 'Retrato de Alicia Espinoza Ocaña para su invitación de graduación',
     },
     invitation:
       'Cada esfuerzo, cada madrugada y cada sueño compartido hoy florecen en este logro. Quiero celebrar contigo el inicio de una nueva etapa.',
@@ -255,7 +255,7 @@ export const invitation: InvitationData = {
     ],
     quote:
       'Hoy cierro un capítulo inolvidable con el orgullo de llevar conmigo el cariño de quienes hicieron posible este sueño.',
-    signature: 'Promoción CELANS 2026 · Vallegrande',
+    signature: 'Alicia Espinoza Ocaña · Vallegrande',
   },
 
   dressCode: {
@@ -326,27 +326,27 @@ export const invitation: InvitationData = {
     items: [
       {
         src: '/images/galeria-1.jpg',
-        alt: 'Retrato del bachiller durante su último año de colegio',
-        caption: 'Los últimos días de colegio',
-        ratio: 'portrait',
-      },
-      {
-        src: '/images/galeria-2.jpg',
-        alt: 'El bachiller junto a sus compañeros y amigos',
-        caption: 'Amigos que se quedan',
-        ratio: 'square',
-      },
-      {
-        src: '/images/galeria-3.jpg',
-        alt: 'Sesión de fotos de graduación del bachiller',
-        caption: 'La noche esperada',
+        alt: 'Alicia Espinoza Ocaña y sus compañeras frente al colegio',
+        caption: 'Junto a mis compañeras',
         ratio: 'landscape',
       },
       {
+        src: '/images/galeria-2.jpg',
+        alt: 'Alicia Espinoza Ocaña junto a sus compañeros en una foto de graduación',
+        caption: 'Un recuerdo de graduación',
+        ratio: 'portrait',
+      },
+      {
+        src: '/images/galeria-3.jpg',
+        alt: 'Alicia Espinoza Ocaña con su promoción frente a la catedral',
+        caption: 'Un día para recordar',
+        ratio: 'portrait',
+      },
+      {
         src: '/images/galeria-4.jpg',
-        alt: 'El bachiller junto a su familia en la ceremonia',
-        caption: 'Gracias por acompañarme',
-        ratio: 'tall',
+        alt: 'La promoción comparte una jornada en la piscina',
+        caption: 'Un día compartido',
+        ratio: 'landscape',
       },
     ],
     externalLinks: [
@@ -368,8 +368,8 @@ export const invitation: InvitationData = {
   },
 
   rsvp: {
-    whatsapp: '59170000000', // ← código de país + número, sin "+"
-    whatsappDisplay: '+591 700 00000',
+    whatsapp: '59167974310', // código de país + número, sin "+"
+    whatsappDisplay: '+591 679 74310',
     deadline: '10 de Diciembre de 2026',
     title: 'Confirmar asistencia',
     subtitle: 'RSVP',
@@ -399,9 +399,9 @@ export const invitation: InvitationData = {
   footer: {
     quote:
       'Gracias por ser parte de este camino. Lo que hoy celebro también te pertenece.',
-    quoteAuthor: 'Promoción CELANS 2026',
+    quoteAuthor: 'Alicia Espinoza Ocaña',
     signature: 'Con cariño y gratitud',
-    credits: 'Colegio Nacional Manuel María Caballero · Vallegrande',
+    credits: 'JHD',
   },
 };
 

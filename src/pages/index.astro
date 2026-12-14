@@ -22,6 +22,7 @@ import EventDetails from '../components/EventDetails.astro';
 import Footer from '../components/Footer.astro';
 import Gallery from '../components/Gallery.astro';
 import Hero from '../components/Hero.astro';
+import RsvpSection from '../components/RsvpSection.astro';
 import Timeline from '../components/Timeline.astro';
 import WelcomeOverlay from '../components/WelcomeOverlay.astro';
 import Layout from '../layouts/Layout.astro';
@@ -47,12 +48,14 @@ import Layout from '../layouts/Layout.astro';
     <!-- 6 · Itinerario de la celebración -->
     <Timeline />
 
-    <!-- 7 · Galería de recuerdos + enlaces externos -->
+    <!-- 7 · Galería de recuerdos + visor ampliado -->
     <Gallery />
+
+    <!-- 8 · Confirmación de asistencia por WhatsApp -->
+    <RsvpSection />
 
     <!--
       ─── SECCIONES FUTURAS ────────────────────────────────────────────────
-      <RsvpSection />    Confirmación de asistencia por WhatsApp
       <GiftEnvelope />   Sobre / lista de regalos
       <VideoMemories />  Video de recuerdos embebido
       <LocationQr />     QR con la ubicación de cada evento
@@ -61,6 +64,6 @@ import Layout from '../layouts/Layout.astro';
     -->
   </main>
 
-  <!-- 8 · Footer con la firma personal -->
+  <!-- 9 · Footer con la firma personal -->
   <Footer />
 </Layout>
