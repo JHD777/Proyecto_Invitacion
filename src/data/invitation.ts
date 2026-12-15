@@ -21,7 +21,7 @@ export interface ImageAsset {
 
 export interface PaletteSwatch {
   name: string;
-  /** Color en hexadecimal, ej. "#D4AF37" */
+  /** Color en hexadecimal, ej. "#C69A43" */
   hex: string;
 }
 
@@ -192,7 +192,7 @@ export const invitation: InvitationData = {
   meta: {
     title: 'Alicia Espinoza Ocaña · Mi Graduación 2026 · Col. Nac. Manuel María Caballero',
     description:
-      'Con inmensa alegría te invito a celebrar mi graduación como Bachiller — Alicia Espinoza Ocaña, Colegio Nacional Manuel María Caballero. Viernes 25 de diciembre, 09:00 hrs en el Coliseo Yamil Anas de Vallegrande.',
+      'Con inmensa alegría te invito a celebrar mi graduación como Bachiller — Alicia Espinoza Ocaña, Colegio Nacional Manuel María Caballero. Viernes 25 de diciembre, 08:00 hrs en el Coliseo Yamil Anas de Vallegrande.',
     ogImage: '/images/og-cover.jpg',
     ogImageAlt:
       'Invitación de graduación de Alicia Espinoza Ocaña — Colegio Nacional Manuel María Caballero',
@@ -227,19 +227,19 @@ export const invitation: InvitationData = {
   event: {
     kicker: 'Promoción CELANS · Bachiller 2026',
     title: 'Mi Graduación',
-    // Viernes 25 de Diciembre de 2026, 09:00 hrs (Bolivia UTC-4)
-    dateISO: '2026-12-25T09:00:00-04:00',
+    // Viernes 25 de Diciembre de 2026, 08:00 hrs (Bolivia UTC-4)
+    dateISO: '2026-12-25T08:00:00-04:00',
     // Fin del viernes 25 de diciembre de 2026, hora de Bolivia (UTC-4)
     closesAtISO: '2026-12-25T23:59:59-04:00',
     dateLabel: 'Viernes 25 de Diciembre de 2026',
     dateShort: '25 · 12 · 2026',
-    timeLabel: '09:00 hrs',
+    timeLabel: '08:00 hrs',
     dayLabel: 'Viernes',
     blocks: [
       {
         label: 'Acto Académico',
         title: 'Ceremonia de Graduación',
-        time: '09:00 hrs',
+        time: '08:00 hrs',
         description:
           'Entrega de diplomas de bachiller, palabras de despedida de la Promoción CELANS 2026 y fotografía oficial junto a mi familia.',
         icon: 'ceremony',
@@ -273,10 +273,10 @@ export const invitation: InvitationData = {
     description:
       'Vestimenta formal: traje oscuro o smoking para ellos, vestido largo o cóctel para ellas. Tejidos nobles, tonos sobrios y acentos dorados.',
     suggested: [
-      { name: 'Negro medianoche', hex: '#090B10' },
+      { name: 'Negro medianoche', hex: '#071638' },
       { name: 'Azul noche', hex: '#111622' },
-      { name: 'Dorado champagne', hex: '#D4AF37' },
-      { name: 'Marfil', hex: '#F7F4EB' },
+      { name: 'Dorado champagne', hex: '#C69A43' },
+      { name: 'Marfil', hex: '#F4F0DF' },
       { name: 'Vino profundo', hex: '#5B1A2B' },
     ],
     avoid: [
@@ -292,14 +292,14 @@ export const invitation: InvitationData = {
     subtitle: 'Programa',
     entries: [
       {
-        time: '08:40',
+        time: '07:40',
         title: 'Llegada',
         description:
           'Recepción en el Coliseo Yamil Anas. Un momento para saludarnos y tomarnos las primeras fotos.',
         icon: 'arrival',
       },
       {
-        time: '09:00',
+        time: '08:00',
         title: 'Acto Académico',
         description:
           'Ingreso de la Promoción CELANS 2026, himnos y palabras de apertura de la ceremonia.',

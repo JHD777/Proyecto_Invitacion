@@ -103,7 +103,7 @@ const cover = `
 
   <text x="600" y="474" text-anchor="middle" font-family="${sans}"
         font-size="18" letter-spacing="7" fill="${ROYAL}">
-    19 · 12 · 2026   ·   19:00 HRS
+    25 · 12 · 2026   ·   08:00 HRS
   </text>
   <text x="600" y="512" text-anchor="middle" font-family="${serif}"
         font-size="22" font-style="italic" fill="${NAVY}">
