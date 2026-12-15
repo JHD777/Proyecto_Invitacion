@@ -67,16 +67,16 @@ const gcalUrl =
               )}
             </Fragment>
 
-            <h3 class="mt-2.5 font-display text-[1.4rem] leading-tight text-ivory sm:text-2xl">
+            <h3 class="mt-2.5 font-display text-[1.6rem] leading-tight text-ivory sm:text-[1.85rem]">
               {block.title}
             </h3>
 
-            <span class="mt-3 inline-flex items-center gap-1.5 rounded-full border border-gold/25 bg-gold/[0.06] px-3 py-1 text-[0.54rem] uppercase tracking-[0.22em] text-champagne/90">
-              <Clock size={11} stroke-width={1.5} aria-hidden="true" />
+            <span class="mt-3 inline-flex items-center gap-2 rounded-full border border-gold/25 bg-gold/[0.06] px-3.5 py-1.5 text-[0.85rem] uppercase leading-[1.45] tracking-[0.06em] text-champagne/90">
+              <Clock size={14} stroke-width={1.5} aria-hidden="true" />
               {event.dateShort} · {block.time}
             </span>
 
-            <p class="mt-3 text-[0.8rem] leading-relaxed text-warm/80">
+            <p class="mt-3 text-[1.125rem] leading-relaxed text-warm/80">
               {block.description}
             </p>
 
@@ -89,12 +89,12 @@ const gcalUrl =
                   aria-hidden="true"
                 />
                 <div>
-                  <p class="font-display text-lg leading-tight">
+                  <p class="font-display text-[1.35rem] leading-tight">
                     {block.venue.name}
                   </p>
-                  <p class="mt-1 text-[0.78rem] leading-relaxed text-warm/70">
+                  <p class="mt-1 text-[1.125rem] leading-relaxed text-warm/70">
                     {block.venue.address}
-                    <span class="block text-warm/50">{block.venue.city}</span>
+                    <span class="block text-warm/70">{block.venue.city}</span>
                   </p>
                 </div>
               </div>
@@ -103,13 +103,13 @@ const gcalUrl =
                 href={block.venue.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-outline mt-4 !px-5 !py-2.5 !text-[0.58rem]"
+                class="btn-outline mt-4 !px-5 !py-3"
               >
                 Ver ubicación GPS
-                <ArrowUpRight size={13} stroke-width={1.6} aria-hidden="true" />
+                <ArrowUpRight size={15} stroke-width={1.6} aria-hidden="true" />
               </a>
 
-              <p class="mt-3 text-[0.68rem] italic leading-relaxed text-champagne/55">
+              <p class="mt-3 text-[1.125rem] italic leading-relaxed text-champagne/85">
                 {block.venue.note}
               </p>
             </div>
@@ -128,13 +128,13 @@ const gcalUrl =
       >
         <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p class="text-[0.52rem] font-semibold uppercase tracking-[0.34em] text-champagne/75">
+            <p class="text-[0.82rem] font-semibold uppercase leading-[1.45] tracking-[0.1em] text-champagne/85">
               Agenda &amp; Recordatorio
             </p>
-            <h3 class="mt-1.5 font-display text-xl leading-tight text-ivory sm:text-2xl">
+            <h3 class="mt-1.5 font-display text-[1.5rem] leading-tight text-ivory sm:text-[1.8rem]">
               Guarda la fecha en tu calendario
             </h3>
-            <p class="mt-1.5 text-[0.76rem] leading-relaxed text-warm/70">
+            <p class="mt-1.5 text-[1.125rem] leading-relaxed text-warm/70">
               {event.dateLabel} · {event.timeLabel}
             </p>
           </div>
@@ -144,15 +144,15 @@ const gcalUrl =
               href={gcalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-outline !px-4 !py-2.5 !text-[0.56rem]"
+              class="btn-outline !px-5 !py-3"
             >
-              <CalendarPlus size={13} stroke-width={1.6} aria-hidden="true" />
+              <CalendarPlus size={15} stroke-width={1.6} aria-hidden="true" />
               Google Calendar
             </a>
 
             <button
               type="button"
-              class="btn-outline !px-4 !py-2.5 !text-[0.56rem]"
+              class="btn-outline !px-5 !py-3"
               data-download-ics
               data-ics-title={gcalTitle}
               data-ics-start={toGCalStamp(startDate)}
@@ -160,18 +160,18 @@ const gcalUrl =
               data-ics-location={gcalLocation}
               data-ics-description={gcalDetails}
             >
-              <Download size={13} stroke-width={1.6} aria-hidden="true" />
+              <Download size={15} stroke-width={1.6} aria-hidden="true" />
               Archivo .ics
             </button>
 
             <button
               type="button"
-              class="btn-outline !px-4 !py-2.5 !text-[0.56rem]"
+              class="btn-outline !px-5 !py-3"
               data-share-invite
               data-share-title={gcalTitle}
               data-share-text={`${event.kicker} — ${event.dateLabel}, ${event.timeLabel} en ${gcalLocation}.`}
             >
-              <Share2 size={13} stroke-width={1.6} aria-hidden="true" />
+              <Share2 size={15} stroke-width={1.6} aria-hidden="true" />
               <span data-share-label>Compartir</span>
             </button>
           </div>

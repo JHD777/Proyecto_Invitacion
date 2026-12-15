@@ -19,10 +19,11 @@ import sharp from 'sharp';
 
 const OUT_DIR = path.resolve('public/images');
 
-const GOLD = '#D4AF37';
-const CHAMPAGNE = '#E8CE7A';
-const IVORY = '#F7F4EB';
-const WARM = '#A8A29E';
+const GOLD = '#C69A43';
+const ROYAL = '#17458A';
+const NAVY = '#071638';
+const MARFIL = '#F4F0DF';
+const WHITE = '#FFFFFF';
 
 const serif = "Georgia, 'Times New Roman', serif";
 const sans = "'Segoe UI', Arial, sans-serif";
@@ -45,21 +46,21 @@ const cover = `
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
-      <stop offset="0" stop-color="#090B10" />
-      <stop offset="0.55" stop-color="#0C1018" />
-      <stop offset="1" stop-color="#111622" />
+      <stop offset="0" stop-color="${MARFIL}" />
+      <stop offset="0.55" stop-color="${WHITE}" />
+      <stop offset="1" stop-color="${MARFIL}" />
     </linearGradient>
     <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#D4AF37" stop-opacity="0.22" />
-      <stop offset="0.55" stop-color="#D4AF37" stop-opacity="0.06" />
-      <stop offset="1" stop-color="#D4AF37" stop-opacity="0" />
+      <stop offset="0" stop-color="#C69A43" stop-opacity="0.26" />
+      <stop offset="0.55" stop-color="#C69A43" stop-opacity="0.08" />
+      <stop offset="1" stop-color="#C69A43" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#B8912F" />
-      <stop offset="0.35" stop-color="#E8CE7A" />
-      <stop offset="0.55" stop-color="#FFF3C9" />
-      <stop offset="0.75" stop-color="#E8CE7A" />
-      <stop offset="1" stop-color="#B8912F" />
+      <stop offset="0" stop-color="#C69A43" />
+      <stop offset="0.35" stop-color="#C69A43" stop-opacity="0.72" />
+      <stop offset="0.55" stop-color="#C69A43" />
+      <stop offset="0.75" stop-color="#C69A43" stop-opacity="0.72" />
+      <stop offset="1" stop-color="#C69A43" />
     </linearGradient>
     <filter id="noise">
       <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch" />
@@ -76,7 +77,7 @@ const cover = `
   ${corners(62, 44, 0.55)}
 
   <text x="600" y="132" text-anchor="middle" font-family="${sans}"
-        font-size="17" letter-spacing="9" fill="${WARM}" fill-opacity="0.85">
+        font-size="17" letter-spacing="9" fill="${ROYAL}" fill-opacity="0.85">
     COLEGIO EJEMPLO
   </text>
   <line x1="500" y1="156" x2="700" y2="156" stroke="${GOLD}" stroke-opacity="0.35" />
@@ -90,27 +91,27 @@ const cover = `
     DEL ESTUDIANTE
   </text>
   <text x="600" y="366" text-anchor="middle" font-family="${serif}"
-        font-size="30" font-style="italic" fill="${IVORY}" fill-opacity="0.92">
+        font-size="30" font-style="italic" fill="${NAVY}" fill-opacity="0.9">
     Mi Graduación · Bachiller 2026
   </text>
 
   <g transform="translate(600 408)" fill="none" stroke="${GOLD}" stroke-opacity="0.6">
     <line x1="-120" y1="0" x2="-16" y2="0" />
     <line x1="16" y1="0" x2="120" y2="0" />
-    <path d="M0 -8 L8 0 L0 8 L-8 0 Z" fill="${CHAMPAGNE}" stroke="none" />
+    <path d="M0 -8 L8 0 L0 8 L-8 0 Z" fill="${GOLD}" stroke="none" />
   </g>
 
   <text x="600" y="474" text-anchor="middle" font-family="${sans}"
-        font-size="18" letter-spacing="7" fill="${CHAMPAGNE}">
-    19 · 12 · 2026   ·   19:00 HRS
+        font-size="18" letter-spacing="7" fill="${ROYAL}">
+    25 · 12 · 2026   ·   08:00 HRS
   </text>
   <text x="600" y="512" text-anchor="middle" font-family="${serif}"
-        font-size="22" font-style="italic" fill="${WARM}">
+        font-size="22" font-style="italic" fill="${NAVY}">
     Auditorio del Colegio Ejemplo
   </text>
 
   <text x="600" y="574" text-anchor="middle" font-family="${sans}"
-        font-size="11" letter-spacing="6" fill="${WARM}" fill-opacity="0.55">
+        font-size="11" letter-spacing="6" fill="${NAVY}" fill-opacity="0.55">
     INVITACIÓN PERSONAL
   </text>
 
@@ -123,10 +124,10 @@ const logo = `
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
   <defs>
     <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#B8912F" />
-      <stop offset="0.45" stop-color="#F0DC9C" />
-      <stop offset="0.7" stop-color="#D4AF37" />
-      <stop offset="1" stop-color="#9B7A25" />
+      <stop offset="0" stop-color="#C69A43" />
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.85" />
+      <stop offset="0.7" stop-color="#C69A43" />
+      <stop offset="1" stop-color="#C69A43" stop-opacity="0.8" />
     </linearGradient>
   </defs>
 

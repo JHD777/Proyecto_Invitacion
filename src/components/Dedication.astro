@@ -27,7 +27,7 @@ const { dedication } = invitation;
         <p class="eyebrow relative">{dedication.kicker}</p>
 
         <h2
-          class="relative mt-4 font-display text-[2rem] leading-tight text-ivory sm:text-[2.6rem]"
+          class="relative mt-4 font-display text-[2.15rem] leading-tight text-ivory sm:text-[2.8rem]"
         >
           {dedication.title}
         </h2>
@@ -37,7 +37,7 @@ const { dedication } = invitation;
         <div class="relative mx-auto mt-8 max-w-xl space-y-4">
           {
             dedication.paragraphs.map((paragraph) => (
-              <p class="font-display text-[1.08rem] leading-relaxed text-ivory/80 sm:text-[1.2rem]">
+              <p class="font-display text-[1.25rem] leading-relaxed text-ivory/80 sm:text-[1.35rem]">
                 {paragraph}
               </p>
             ))
@@ -45,12 +45,12 @@ const { dedication } = invitation;
         </div>
 
         <blockquote
-          class="relative mx-auto mt-8 max-w-xl border-t border-gold/15 pt-7 font-display text-[1.15rem] italic leading-snug text-champagne/85 sm:text-[1.35rem]"
+          class="relative mx-auto mt-8 max-w-xl border-t border-gold/15 pt-7 font-display text-[1.3rem] italic leading-[1.45] text-champagne/90 sm:text-[1.5rem]"
         >
           “{dedication.quote}”
         </blockquote>
 
-        <p class="relative mt-6 font-display text-lg italic text-ivory/85">
+        <p class="relative mt-6 font-display text-[1.25rem] italic leading-[1.45] text-ivory/85">
           {dedication.signature}
         </p>
       </div>

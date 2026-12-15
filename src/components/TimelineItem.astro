@@ -26,7 +26,7 @@ const { entry, isLast = false, delay = 0 } = Astro.props;
 >
   <div class="flex flex-col items-center">
     <span
-      class="relative z-10 grid size-10 shrink-0 place-items-center rounded-full border border-gold/30 bg-[#0b0e15] text-champagne/85 shadow-[0_0_0_4px_rgba(9,11,16,0.9),0_0_30px_-8px_rgba(212,175,55,0.35)]"
+      class="relative z-10 grid size-10 shrink-0 place-items-center rounded-full border border-gold/40 bg-white text-champagne/90 shadow-[0_0_0_4px_rgba(244,240,223,0.95),0_0_30px_-8px_rgba(198,154,67,0.45)]"
       aria-hidden="true"
     >
       {entry.icon === 'arrival' && <MapPin size={16} stroke-width={1.4} />}
@@ -48,15 +48,15 @@ const { entry, isLast = false, delay = 0 } = Astro.props;
 
   <div class="pb-1">
     <div class="flex items-baseline gap-3">
-      <span class="num-tab font-display text-xl leading-none text-champagne/90 sm:text-2xl">
+      <span class="num-tab font-display text-[1.55rem] leading-none text-champagne/90 sm:text-[1.75rem]">
         {entry.time}
       </span>
       <span class="mt-1 h-px flex-1 bg-gradient-to-r from-gold/20 to-transparent"></span>
     </div>
-    <h3 class="mt-2 font-display text-xl leading-tight text-ivory sm:text-[1.55rem]">
+    <h3 class="mt-2 font-display text-[1.5rem] leading-tight text-ivory sm:text-[1.7rem]">
       {entry.title}
     </h3>
-    <p class="mt-1.5 max-w-lg text-[0.82rem] leading-relaxed text-warm/80">
+    <p class="mt-2 max-w-lg text-[1.125rem] leading-relaxed text-warm/80">
       {entry.description}
     </p>
   </div>

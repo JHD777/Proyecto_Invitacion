@@ -1,0 +1,56 @@
+---
+/**
+ * Marco floral de la invitación (capa decorativa fija).
+ * — Cuatro ramos densos en las esquinas (espejados/rotados) y dos ramitas
+ *   delgadas en los márgenes laterales, visibles solo en pantallas anchas.
+ * — `aria-hidden`, `pointer-events: none`, sin elementos enfocables y con
+ *   `z-index` negativo: no desplaza ni tapa el contenido.
+ * — El bloom de entrada lo dispara la clase `is-bloomed` que añade el script
+ *   de `Layout.astro` al abrirse la invitación (`invitation:opened`).
+ */
+import FloralCluster from './FloralCluster.astro';
+---
+
+<div class="floral-frame" aria-hidden="true">
+  <div
+    class="floral-corner floral-corner--tl"
+    style="--sway-dur:13s;--sway-delay:-2s;--breathe-dur:11s;--breathe-delay:-2.4s;--glint-dur:7.4s;--glint-delay:-1.2s"
+  >
+    <FloralCluster variant="corner" uid="tl" bloomBase={0} />
+  </div>
+
+  <div
+    class="floral-corner floral-corner--tr"
+    style="--sway-dur:15s;--sway-delay:-6s;--breathe-dur:12.5s;--breathe-delay:-6.8s;--glint-dur:8.2s;--glint-delay:-3.6s"
+  >
+    <FloralCluster variant="corner" uid="tr" bloomBase={170} />
+  </div>
+
+  <div
+    class="floral-corner floral-corner--bl"
+    style="--sway-dur:14s;--sway-delay:-9s;--breathe-dur:10.5s;--breathe-delay:-9.1s;--glint-dur:6.8s;--glint-delay:-2.4s"
+  >
+    <FloralCluster variant="corner" uid="bl" bloomBase={85} />
+  </div>
+
+  <div
+    class="floral-corner floral-corner--br"
+    style="--sway-dur:16s;--sway-delay:-4s;--breathe-dur:13s;--breathe-delay:-4.5s;--glint-dur:7.8s;--glint-delay:-5.1s"
+  >
+    <FloralCluster variant="corner" uid="br" bloomBase={255} />
+  </div>
+
+  <div
+    class="floral-side floral-side--l"
+    style="--sway-dur:12s;--sway-delay:-7s;--breathe-dur:11.5s;--breathe-delay:-7.5s;--glint-dur:7.2s;--glint-delay:-2.9s"
+  >
+    <FloralCluster variant="sprig" uid="sl" bloomBase={340} />
+  </div>
+
+  <div
+    class="floral-side floral-side--r"
+    style="--sway-dur:12.5s;--sway-delay:-1s;--breathe-dur:12s;--breathe-delay:-1.6s;--glint-dur:8s;--glint-delay:-4.3s"
+  >
+    <FloralCluster variant="sprig" uid="sr" bloomBase={400} />
+  </div>
+</div>
