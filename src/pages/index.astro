@@ -19,6 +19,7 @@
 import Countdown from '../components/Countdown.astro';
 import Dedication from '../components/Dedication.astro';
 import EventDetails from '../components/EventDetails.astro';
+import FloralFrame from '../components/FloralFrame.astro';
 import Footer from '../components/Footer.astro';
 import Gallery from '../components/Gallery.astro';
 import Hero from '../components/Hero.astro';
@@ -35,6 +36,9 @@ import Layout from '../layouts/Layout.astro';
 
   <!-- Contenedor de la invitación: se oculta por completo tras la fecha de cierre -->
   <div class="invitation-shell">
+    <!-- Marco floral decorativo: se oculta junto con la invitación -->
+    <FloralFrame />
+
     <!-- 1 · Pantalla de bienvenida (sello con iniciales + abrir invitación) -->
     <WelcomeOverlay />
 

@@ -10,6 +10,7 @@ import path from 'node:path';
 import ArrowRight from '@lucide/astro/icons/arrow-right';
 import { invitation } from '../data/invitation';
 import { asset } from '../lib/asset';
+import FloralCluster from './FloralCluster.astro';
 import GoldDust from './GoldDust.astro';
 import ImageFrame from './ImageFrame.astro';
 import Ornament from './Ornament.astro';
@@ -40,6 +41,34 @@ const musicAvailable =
   <div class="welcome-curtain-left" aria-hidden="true"></div>
   <div class="welcome-curtain-right" aria-hidden="true"></div>
   <div class="welcome-burst" aria-hidden="true"></div>
+
+  <!-- Ramos florales tras el sobre: ya presentes con la invitación cerrada -->
+  <div class="welcome-florals" aria-hidden="true">
+    <div
+      class="floral-corner floral-corner--tl"
+      style="--sway-dur:14s;--sway-delay:-3s"
+    >
+      <FloralCluster variant="spray" uid="wtl" bloomBase={120} />
+    </div>
+    <div
+      class="floral-corner floral-corner--tr"
+      style="--sway-dur:16s;--sway-delay:-7s"
+    >
+      <FloralCluster variant="spray" uid="wtr" bloomBase={220} />
+    </div>
+    <div
+      class="floral-corner floral-corner--bl"
+      style="--sway-dur:15s;--sway-delay:-5s"
+    >
+      <FloralCluster variant="spray" uid="wbl" bloomBase={300} />
+    </div>
+    <div
+      class="floral-corner floral-corner--br"
+      style="--sway-dur:17s;--sway-delay:-9s"
+    >
+      <FloralCluster variant="spray" uid="wbr" bloomBase={400} />
+    </div>
+  </div>
 
   <div class="welcome-card-wrap relative z-10 my-auto w-full max-w-[25rem]">
     <!-- Sello con las iniciales del bachiller -->

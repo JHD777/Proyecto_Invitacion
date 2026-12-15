@@ -1,0 +1,56 @@
+---
+/**
+ * Marco floral de la invitación (capa decorativa fija).
+ * — Cuatro ramos densos en las esquinas (espejados/rotados) y dos ramitas
+ *   delgadas en los márgenes laterales, visibles solo en pantallas anchas.
+ * — `aria-hidden`, `pointer-events: none`, sin elementos enfocables y con
+ *   `z-index` negativo: no desplaza ni tapa el contenido.
+ * — El bloom de entrada lo dispara la clase `is-bloomed` que añade el script
+ *   de `Layout.astro` al abrirse la invitación (`invitation:opened`).
+ */
+import FloralCluster from './FloralCluster.astro';
+---
+
+<div class="floral-frame" aria-hidden="true">
+  <div
+    class="floral-corner floral-corner--tl"
+    style="--sway-dur:13s;--sway-delay:-2s"
+  >
+    <FloralCluster variant="corner" uid="tl" bloomBase={0} />
+  </div>
+
+  <div
+    class="floral-corner floral-corner--tr"
+    style="--sway-dur:15s;--sway-delay:-6s"
+  >
+    <FloralCluster variant="corner" uid="tr" bloomBase={170} />
+  </div>
+
+  <div
+    class="floral-corner floral-corner--bl"
+    style="--sway-dur:14s;--sway-delay:-9s"
+  >
+    <FloralCluster variant="corner" uid="bl" bloomBase={85} />
+  </div>
+
+  <div
+    class="floral-corner floral-corner--br"
+    style="--sway-dur:16s;--sway-delay:-4s"
+  >
+    <FloralCluster variant="corner" uid="br" bloomBase={255} />
+  </div>
+
+  <div
+    class="floral-side floral-side--l"
+    style="--sway-dur:12s;--sway-delay:-7s"
+  >
+    <FloralCluster variant="sprig" uid="sl" bloomBase={340} />
+  </div>
+
+  <div
+    class="floral-side floral-side--r"
+    style="--sway-dur:12.5s;--sway-delay:-1s"
+  >
+    <FloralCluster variant="sprig" uid="sr" bloomBase={400} />
+  </div>
+</div>

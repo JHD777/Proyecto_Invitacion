@@ -217,12 +217,26 @@ const structuredData = {
         'invitation-closed',
       );
 
+      // Marco floral: el mismo evento `invitation:opened` dispara su bloom.
+      const floralFrame = document.querySelector('.floral-frame');
+      const bloomFrame = (): void => {
+        floralFrame?.classList.add('is-bloomed');
+      };
+
       if (isClosed) {
         // Invitación cerrada: no hay revelados ni apertura que preparar.
       } else if (alreadyOpened) {
         startReveal();
+        bloomFrame();
       } else {
-        window.addEventListener('invitation:opened', startReveal, { once: true });
+        window.addEventListener(
+          'invitation:opened',
+          () => {
+            startReveal();
+            bloomFrame();
+          },
+          { once: true },
+        );
       }
     </script>
   </body>

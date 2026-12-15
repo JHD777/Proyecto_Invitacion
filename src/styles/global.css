@@ -470,11 +470,224 @@ html.invitation-closed .closed-state {
 }
 
 html.invitation-closed .invitation-shell,
+html.invitation-closed .floral-frame,
+html.invitation-closed .welcome-florals,
 html.invitation-closed .invitation-skip,
 html.invitation-closed .music-toggle,
 html.invitation-closed #scroll-backdrop-canvas,
 html.invitation-closed #scroll-progress-bar {
   display: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MARCO FLORAL DECORATIVO
+   Capa fija por detrás del contenido (z-index negativo, sin interacción).
+   Cuatro ramos en las esquinas y dos ramitas en los márgenes laterales.
+   El velo de marfil funde el borde interior de cada ramo con el fondo: el
+   texto nunca queda sobre flores. Bajo 768px solo quedan las esquinas,
+   pequeñas; las ramitas laterales solo aparecen desde 1280px.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.floral-frame {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.floral-corner {
+  position: absolute;
+  width: clamp(6.5rem, 14vw, 14rem);
+  aspect-ratio: 1;
+}
+
+.floral-corner--tl {
+  top: 0;
+  left: 0;
+}
+
+.floral-corner--tr {
+  top: 0;
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.floral-corner--bl {
+  bottom: 0;
+  left: 0;
+  transform: scaleY(-1);
+}
+
+.floral-corner--br {
+  bottom: 0;
+  right: 0;
+  transform: scale(-1, -1);
+}
+
+/* Velo: transparente en la esquina, marfil opaco hacia el centro de la página */
+.floral-corner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 0 0,
+    rgba(244, 240, 223, 0) 14%,
+    rgba(244, 240, 223, 0.5) 42%,
+    rgba(244, 240, 223, 0.94) 72%
+  );
+}
+
+.floral-side {
+  position: absolute;
+  top: 50%;
+  display: none;
+  width: clamp(2.25rem, 3.2vw, 3.25rem);
+  height: clamp(15rem, 46vh, 28rem);
+  transform: translateY(-50%);
+}
+
+.floral-side--l {
+  left: clamp(0.25rem, 1.2vw, 1.5rem);
+}
+
+.floral-side--r {
+  right: clamp(0.25rem, 1.2vw, 1.5rem);
+}
+
+/* Desde 1280px la columna de texto (max-w-5xl) deja margen libre a los lados:
+   los ramos no la alcanzan y el velo puede ser suave. Por debajo, la columna
+   ocupa casi todo el ancho, así que el velo funde antes el ramo en el marfil. */
+@media (max-width: 1279px) {
+  .floral-corner::after {
+    background: radial-gradient(
+      circle at 0 0,
+      rgba(244, 240, 223, 0) 8%,
+      rgba(244, 240, 223, 0.7) 26%,
+      rgba(244, 240, 223, 0.97) 48%
+    );
+  }
+}
+
+@media (max-width: 767px) {
+  .floral-corner {
+    width: clamp(3.75rem, 15vw, 5rem);
+  }
+}
+
+@media (min-width: 1280px) {
+  .floral-side {
+    display: block;
+  }
+}
+
+.floral-cluster {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.floral-cluster--corner,
+.floral-cluster--spray {
+  transform-origin: 0 0;
+}
+
+.floral-cluster--sprig {
+  transform-origin: 50% 100%;
+}
+
+/* Balanceo lento y continuo, desfasado por ramo */
+.floral-sway {
+  animation: floral-sway var(--sway-dur, 13s) ease-in-out infinite;
+  animation-delay: var(--sway-delay, 0s);
+}
+
+@keyframes floral-sway {
+  0%,
+  100% {
+    transform: rotate(-1.4deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(1.4deg) translate3d(0, -0.35rem, 0);
+  }
+}
+
+/* Apertura de cada flor */
+.floral-bloom {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+@keyframes floral-bloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotate(-14deg);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Marco de la página: las flores brotan al abrir la invitación */
+.js .floral-frame .floral-bloom {
+  opacity: 0;
+  transform: scale(0.3);
+}
+
+.js .floral-frame.is-bloomed .floral-bloom {
+  animation: floral-bloom 1200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--bloom, 0ms);
+}
+
+/* Flores del sobre de bienvenida: ya presentes mientras la invitación está cerrada */
+.welcome-florals {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity 450ms ease;
+}
+
+.welcome-florals .floral-corner {
+  width: clamp(7rem, 22vw, 14rem);
+}
+
+/* En el sobre la tarjeta ya es opaca: el velo solo funde el ramo con el marfil */
+.welcome-florals .floral-corner::after {
+  background: radial-gradient(
+    circle at 0 0,
+    rgba(244, 240, 223, 0) 28%,
+    rgba(244, 240, 223, 0.55) 62%,
+    rgba(244, 240, 223, 0.9) 88%
+  );
+}
+
+.welcome-florals .floral-bloom {
+  animation: floral-bloom 1200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--bloom, 0ms);
+}
+
+.welcome.is-leaving .welcome-florals {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floral-sway {
+    animation: none;
+    transform: none;
+  }
+
+  .js .floral-frame .floral-bloom,
+  .js .floral-frame.is-bloomed .floral-bloom,
+  .welcome-florals .floral-bloom {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════

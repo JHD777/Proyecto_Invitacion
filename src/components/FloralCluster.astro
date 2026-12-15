@@ -1,0 +1,314 @@
+---
+/**
+ * Ramo floral decorativo (SVG inline, sin imágenes, fuentes ni dependencias).
+ * — Solo la paleta de la invitación: azul marino #071638, azul rey #17458A,
+ *   dorado #C69A43, marfil #F4F0DF y blanco #FFFFFF (más pasos de opacidad).
+ * — Cada instancia lleva su propio `uid` para que los ids de <defs> (gradientes,
+ *   pétalos, flores) sean únicos en el documento.
+ * — Variantes: `corner` (ramo denso de esquina), `spray` (ramo ligero) y
+ *   `sprig` (ramita vertical para los márgenes laterales).
+ * — Las animaciones viven en `src/styles/global.css` (solo CSS).
+ */
+interface Props {
+  variant?: 'corner' | 'spray' | 'sprig';
+  uid: string;
+  class?: string;
+  /** Retardo base (ms) del bloom de esta instancia, para escalonar. */
+  bloomBase?: number;
+}
+
+const { variant = 'corner', uid, class: className = '', bloomBase = 0 } = Astro.props;
+const p = `fl-${uid}`;
+
+interface Leaf {
+  x: number;
+  y: number;
+  r: number;
+  s: number;
+}
+interface Bloom {
+  x: number;
+  y: number;
+  r: number;
+  s: number;
+}
+interface Berry {
+  x: number;
+  y: number;
+  r: number;
+  c: 'gold' | 'blue';
+}
+interface Spec {
+  viewBox: string;
+  stems: string[];
+  leaves: Leaf[];
+  daisies: Bloom[];
+  peonies: Bloom[];
+  berries: Berry[];
+}
+
+/** Petalos y flores reutilizables: se definen una vez por instancia en <defs>. */
+const PEONY_PETAL =
+  'M0 0C-11-8-8-26-2.5-33-1.2-35.2 1.2-35.2 2.5-33 8-26 11-8 0 0Z';
+const DAISY_PETAL = 'M0-3C3.4-8 2.8-19 0-25-2.8-19-3.4-8 0-3Z';
+
+const rad = (step: number, count: number): string[] =>
+  Array.from({ length: count }, (_, i) => (i * step).toFixed(2));
+
+const PEONY_OUTER = rad(360 / 7, 7);
+const PEONY_MID = rad(360 / 6, 6);
+const PEONY_INNER = rad(360 / 5, 5);
+const DAISY_PETALS = rad(360 / 12, 12);
+/** Motas doradas del centro de la margarita (radio 3.4). */
+const DAISY_DOTS = Array.from({ length: 5 }, (_, i) => {
+  const a = (i * Math.PI * 2) / 5;
+  return {
+    x: (Math.cos(a) * 3.4).toFixed(2),
+    y: (Math.sin(a) * 3.4).toFixed(2),
+  };
+});
+
+const CORNER: Spec = {
+  viewBox: '0 0 200 200',
+  stems: [
+    'M6 8C30 22 62 46 88 92',
+    'M10 6C46 12 86 28 128 60',
+    'M5 24C18 58 34 92 54 140',
+    'M26 5C60 20 106 52 146 112',
+    'M2 46C8 84 14 120 22 164',
+    'M52 3C70 18 96 32 152 40',
+  ],
+  leaves: [
+    { x: 20, y: 16, r: -34, s: 0.85 },
+    { x: 66, y: 20, r: -12, s: 0.78 },
+    { x: 112, y: 30, r: 2, s: 0.72 },
+    { x: 158, y: 52, r: 34, s: 0.7 },
+    { x: 172, y: 96, r: 56, s: 0.62 },
+    { x: 96, y: 128, r: 118, s: 0.66 },
+    { x: 46, y: 150, r: 96, s: 0.72 },
+    { x: 16, y: 88, r: 74, s: 0.78 },
+    { x: 132, y: 132, r: 38, s: 0.55 },
+    { x: 8, y: 126, r: 84, s: 0.6 },
+  ],
+  daisies: [
+    { x: 148, y: 44, r: 0, s: 0.86 },
+    { x: 152, y: 92, r: 14, s: 0.66 },
+    { x: 26, y: 140, r: 6, s: 0.6 },
+  ],
+  peonies: [
+    { x: 46, y: 46, r: 8, s: 1.05 },
+    { x: 98, y: 62, r: -16, s: 0.82 },
+    { x: 56, y: 104, r: 18, s: 0.78 },
+    { x: 124, y: 106, r: 4, s: 0.5 },
+  ],
+  berries: [
+    { x: 80, y: 152, r: 3, c: 'gold' },
+    { x: 88, y: 145, r: 2.2, c: 'blue' },
+    { x: 72, y: 143, r: 1.9, c: 'gold' },
+    { x: 140, y: 134, r: 2.6, c: 'blue' },
+    { x: 148, y: 126, r: 2, c: 'gold' },
+  ],
+};
+
+const SPRAY: Spec = {
+  viewBox: '0 0 160 160',
+  stems: [
+    'M5 6C26 18 54 38 76 74',
+    'M8 5C38 10 70 22 104 48',
+    'M4 20C14 48 28 74 44 112',
+    'M20 4C48 14 86 40 118 88',
+  ],
+  leaves: [
+    { x: 16, y: 12, r: -34, s: 0.7 },
+    { x: 54, y: 16, r: -8, s: 0.6 },
+    { x: 92, y: 26, r: 6, s: 0.56 },
+    { x: 128, y: 42, r: 32, s: 0.5 },
+    { x: 140, y: 80, r: 54, s: 0.46 },
+    { x: 78, y: 104, r: 116, s: 0.5 },
+    { x: 36, y: 120, r: 96, s: 0.54 },
+    { x: 12, y: 70, r: 72, s: 0.58 },
+    { x: 52, y: 146, r: 108, s: 0.42 },
+  ],
+  daisies: [
+    { x: 118, y: 38, r: 0, s: 0.62 },
+    { x: 22, y: 112, r: 8, s: 0.46 },
+  ],
+  peonies: [
+    { x: 38, y: 38, r: 6, s: 0.82 },
+    { x: 80, y: 52, r: -14, s: 0.6 },
+  ],
+  berries: [
+    { x: 64, y: 120, r: 2.4, c: 'gold' },
+    { x: 72, y: 114, r: 1.8, c: 'blue' },
+    { x: 58, y: 112, r: 1.5, c: 'gold' },
+    { x: 112, y: 106, r: 2, c: 'blue' },
+    { x: 120, y: 100, r: 1.6, c: 'gold' },
+  ],
+};
+
+const SPRIG: Spec = {
+  viewBox: '0 0 60 260',
+  stems: [
+    'M30 256C34 208 26 164 30 118 32 82 34 52 30 16',
+    'M30 150C22 138 18 128 16 112',
+    'M30 108C40 98 44 90 46 76',
+  ],
+  leaves: [
+    { x: 29, y: 226, r: -56, s: 0.66 },
+    { x: 31, y: 206, r: 52, s: 0.62 },
+    { x: 28, y: 186, r: -58, s: 0.58 },
+    { x: 31, y: 166, r: 54, s: 0.54 },
+    { x: 29, y: 146, r: -60, s: 0.5 },
+    { x: 31, y: 126, r: 58, s: 0.46 },
+    { x: 30, y: 100, r: -52, s: 0.42 },
+    { x: 16, y: 112, r: 200, s: 0.4 },
+    { x: 46, y: 76, r: -22, s: 0.38 },
+    { x: 30, y: 66, r: 44, s: 0.36 },
+    { x: 30, y: 46, r: -40, s: 0.34 },
+  ],
+  daisies: [
+    { x: 30, y: 42, r: 0, s: 0.44 },
+    { x: 44, y: 78, r: 18, s: 0.3 },
+  ],
+  peonies: [{ x: 30, y: 124, r: 6, s: 0.34 }],
+  berries: [
+    { x: 27, y: 60, r: 2, c: 'gold' },
+    { x: 34, y: 54, r: 1.6, c: 'blue' },
+    { x: 24, y: 50, r: 1.5, c: 'gold' },
+    { x: 33, y: 92, r: 1.8, c: 'blue' },
+    { x: 27, y: 86, r: 1.5, c: 'gold' },
+  ],
+};
+
+const SPECS: Record<NonNullable<Props['variant']>, Spec> = {
+  corner: CORNER,
+  spray: SPRAY,
+  sprig: SPRIG,
+};
+
+const spec = SPECS[variant];
+const bloomDelay = (offset: number): string =>
+  `--bloom:${(bloomBase + offset * 85).toFixed(0)}ms`;
+const peonyIndex = 0;
+const daisyIndex = spec.peonies.length;
+---
+
+<svg
+  class:list={['floral-cluster', `floral-cluster--${variant}`, 'floral-sway', className]}
+  viewBox={spec.viewBox}
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <radialGradient
+      id={`${p}-peony`}
+      gradientUnits="userSpaceOnUse"
+      cx="0"
+      cy="0"
+      r="34"
+    >
+      <stop offset="0" stop-color="#17458A"></stop>
+      <stop offset="1" stop-color="#071638"></stop>
+    </radialGradient>
+
+    <path id={`${p}-petal`} d={PEONY_PETAL}></path>
+    <path id={`${p}-dpetal`} d={DAISY_PETAL}></path>
+    <g id={`${p}-leaf`}>
+      <path d="M0 0C8-7 22-7 30 0 22 7 8 7 0 0Z" fill="#C69A43"></path>
+      <path
+        d="M3 0H25"
+        fill="none"
+        stroke="#071638"
+        stroke-opacity="0.22"
+        stroke-width="0.8"></path>
+    </g>
+
+    <!-- Peonía / rosa: 3 anillos de pétalos girados + centro dorado -->
+    <symbol id={`${p}-peony-bloom`} viewBox="-46 -46 92 92" overflow="visible">
+      <g fill={`url(#${p}-peony)`} fill-opacity="0.9">
+        {PEONY_OUTER.map((a) => (
+          <use href={`#${p}-petal`} transform={`rotate(${a})`} />
+        ))}
+      </g>
+      <g fill={`url(#${p}-peony)`} fill-opacity="0.97">
+        {PEONY_MID.map((a) => (
+          <use href={`#${p}-petal`} transform={`rotate(${a}) scale(0.76)`} />
+        ))}
+      </g>
+      <g fill="#17458A">
+        {PEONY_INNER.map((a) => (
+          <use href={`#${p}-petal`} transform={`rotate(${a}) scale(0.46)`} />
+        ))}
+      </g>
+      <circle r="4.6" fill="#C69A43"></circle>
+      <circle r="1.9" fill="#FFFFFF" fill-opacity="0.5"></circle>
+    </symbol>
+
+    <!-- Margarita: pétalos blancos estrechos, centro azul marino con motas doradas -->
+    <symbol id={`${p}-daisy-bloom`} viewBox="-30 -30 60 60" overflow="visible">
+      <g
+        fill="#FFFFFF"
+        stroke="#071638"
+        stroke-opacity="0.16"
+        stroke-width="0.5"
+      >
+        {DAISY_PETALS.map((a) => (
+          <use href={`#${p}-dpetal`} transform={`rotate(${a})`} />
+        ))}
+      </g>
+      <circle r="6.4" fill="#071638"></circle>
+      <g fill="#C69A43">
+        {DAISY_DOTS.map((dot) => (
+          <circle cx={dot.x} cy={dot.y} r="1.1" />
+        ))}
+      </g>
+    </symbol>
+  </defs>
+
+  <!-- Tallos -->
+  <g fill="none" stroke="#071638" stroke-opacity="0.72" stroke-width="2.2"
+    stroke-linecap="round">
+    {spec.stems.map((d) => <path d={d} />)}
+  </g>
+
+  <!-- Hojas doradas -->
+  <g>
+    {spec.leaves.map((leaf) => (
+      <use
+        href={`#${p}-leaf`}
+        transform={`translate(${leaf.x},${leaf.y}) rotate(${leaf.r}) scale(${leaf.s})`}
+      />
+    ))}
+  </g>
+
+  <!-- Bayas -->
+  <g>
+    {spec.berries.map((berry) => (
+      <circle
+        cx={berry.x}
+        cy={berry.y}
+        r={berry.r}
+        fill={berry.c === 'gold' ? '#C69A43' : '#17458A'}
+        fill-opacity="0.95"
+      />
+    ))}
+  </g>
+
+  <!-- Margaritas -->
+  {spec.daisies.map((daisy, i) => (
+    <g transform={`translate(${daisy.x},${daisy.y}) rotate(${daisy.r}) scale(${daisy.s})`}>
+      <g class="floral-bloom" style={bloomDelay(daisyIndex + i)}>
+        <use href={`#${p}-daisy-bloom`} x="-30" y="-30" width="60" height="60" />
+      </g>
+    </g>
+  ))}
+
+  <!-- Peonías -->
+  {spec.peonies.map((peony, i) => (
+    <g transform={`translate(${peony.x},${peony.y}) rotate(${peony.r}) scale(${peony.s})`}>
+      <g class="floral-bloom" style={bloomDelay(peonyIndex + i)}>
+        <use href={`#${p}-peony-bloom`} x="-46" y="-46" width="92" height="92" />
+      </g>
+    </g>
+  ))}
+</svg>
