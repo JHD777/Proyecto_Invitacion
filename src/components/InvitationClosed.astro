@@ -1,0 +1,51 @@
+---
+/**
+ * Estado cerrado de la invitación (posterior a `event.closesAtISO`).
+ * — Se muestra solo cuando `html.invitation-closed` está presente; el script
+ *   del <head> añade la clase antes de pintar, así no hay destello de contenido.
+ * — Sin enlaces, sin botones, sin música: solo el mensaje de cierre.
+ */
+import { invitation } from '../data/invitation';
+import Ornament from './Ornament.astro';
+
+const { closed, bachiller, event, school } = invitation;
+---
+
+<section
+  class="closed-state relative w-full items-center justify-center px-5 py-16 sm:px-8"
+  aria-labelledby="closed-title"
+>
+  <div
+    class="relative w-full max-w-xl border border-gold/25 bg-white px-7 py-12 text-center shadow-[0_60px_140px_-70px_rgba(7,22,56,0.55)] sm:px-12 sm:py-16"
+  >
+    <span class="pointer-events-none absolute inset-[7px] border border-gold/10"
+    ></span>
+
+    <!-- Esquinas ornamentales -->
+    <span class="corner -left-px -top-px border-l border-t"></span>
+    <span class="corner -right-px -top-px border-r border-t"></span>
+    <span class="corner -bottom-px -left-px border-b border-l"></span>
+    <span class="corner -bottom-px -right-px border-b border-r"></span>
+
+    <p class="eyebrow">{school.name}</p>
+
+    <h1
+      id="closed-title"
+      class="mt-5 font-display text-[clamp(2rem,7vw,2.75rem)] leading-[1.05] text-ivory"
+    >
+      {closed.title}
+    </h1>
+
+    <Ornament class="mt-8" />
+
+    <p class="mt-6 font-display text-lg italic text-champagne/85 sm:text-xl">
+      {closed.message}
+    </p>
+
+    <p
+      class="mt-9 text-[0.54rem] uppercase tracking-[0.3em] text-warm/70 sm:text-[0.58rem]"
+    >
+      {bachiller.fullName} · {event.dateShort} · {bachiller.year}
+    </p>
+  </div>
+</section>

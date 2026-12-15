@@ -456,6 +456,28 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
+   CIERRE DE LA INVITACIÓN
+   El script del <head> añade `invitation-closed` a <html> antes de pintar el
+   cuerpo: la invitación no se muestra y solo aparece el panel de cierre.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.closed-state {
+  display: none;
+  min-height: 100vh;
+}
+
+html.invitation-closed .closed-state {
+  display: flex;
+}
+
+html.invitation-closed .invitation-shell,
+html.invitation-closed .invitation-skip,
+html.invitation-closed .music-toggle,
+html.invitation-closed #scroll-backdrop-canvas,
+html.invitation-closed #scroll-progress-bar {
+  display: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
    WELCOME OVERLAY
    ═══════════════════════════════════════════════════════════════════════════ */
 .welcome {

@@ -110,6 +110,8 @@ export interface InvitationData {
     title: string;
     /** Fecha ISO 8601 con zona horaria → alimenta la cuenta regresiva */
     dateISO: string;
+    /** Instante ISO 8601 (con zona horaria) en que la invitación deja de funcionar */
+    closesAtISO: string;
     dateLabel: string;
     dateShort: string;
     timeLabel: string;
@@ -175,6 +177,11 @@ export interface InvitationData {
     signature: string;
     credits: string;
   };
+  /** Textos del estado cerrado, posterior a `event.closesAtISO` */
+  closed: {
+    title: string;
+    message: string;
+  };
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -222,6 +229,8 @@ export const invitation: InvitationData = {
     title: 'Mi Graduación',
     // Viernes 25 de Diciembre de 2026, 09:00 hrs (Bolivia UTC-4)
     dateISO: '2026-12-25T09:00:00-04:00',
+    // Fin del viernes 25 de diciembre de 2026, hora de Bolivia (UTC-4)
+    closesAtISO: '2026-12-25T23:59:59-04:00',
     dateLabel: 'Viernes 25 de Diciembre de 2026',
     dateShort: '25 · 12 · 2026',
     timeLabel: '09:00 hrs',
@@ -402,6 +411,12 @@ export const invitation: InvitationData = {
     quoteAuthor: 'Alicia Espinoza Ocaña',
     signature: 'Con cariño y gratitud',
     credits: 'JHD',
+  },
+
+  closed: {
+    title: 'Esta invitación ha finalizado',
+    message:
+      'Gracias por haber sido parte de este día tan especial. La invitación cerró al terminar la celebración.',
   },
 };
 

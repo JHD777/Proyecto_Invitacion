@@ -26,6 +26,9 @@ const canonical = new URL(
 
 const primaryBlock = event.blocks[1] ?? event.blocks[0];
 
+/** Instante absoluto de cierre (epoch ms) calculado desde el ISO con su offset */
+const closesAtMs = Date.parse(event.closesAtISO);
+
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'Event',
@@ -113,11 +116,27 @@ const structuredData = {
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
     <!-- Mejora progresiva: sin JS la invitación es visible y navegable -->
-    <script is:inline>
+    <script is:inline define:vars={{ closesAtMs }}>
       (function () {
         var root = document.documentElement;
         root.classList.add('js');
-        root.classList.add('is-locked');
+
+        // Cierre posterior al 25: se evalúa antes de parsear el cuerpo para
+        // que nunca se pinte la invitación. Compara instantes absolutos.
+        if (Date.now() > closesAtMs) {
+          root.classList.add('invitation-closed');
+          // Ningún temporizador ni animación de los componentes de la
+          // invitación debe seguir activo (cuenta regresiva, fondo animado).
+          window.setInterval = function () {
+            return 0;
+          };
+          window.requestAnimationFrame = function () {
+            return 0;
+          };
+        } else {
+          root.classList.add('is-locked');
+        }
+
         document.addEventListener('DOMContentLoaded', function () {
           if (!document.getElementById('welcome-overlay')) {
             root.classList.remove('is-locked');
@@ -130,7 +149,7 @@ const structuredData = {
   <body>
     <a
       href="#contenido"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-midnight focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-widest focus:text-marfil"
+      class="invitation-skip sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-midnight focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-widest focus:text-marfil"
     >
       Saltar al contenido
     </a>
@@ -194,8 +213,13 @@ const structuredData = {
         !overlay ||
         overlay.classList.contains('is-leaving') ||
         overlay.classList.contains('is-gone');
+      const isClosed = document.documentElement.classList.contains(
+        'invitation-closed',
+      );
 
-      if (alreadyOpened) {
+      if (isClosed) {
+        // Invitación cerrada: no hay revelados ni apertura que preparar.
+      } else if (alreadyOpened) {
         startReveal();
       } else {
         window.addEventListener('invitation:opened', startReveal, { once: true });
