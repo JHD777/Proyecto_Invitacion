@@ -131,7 +131,7 @@
   }
 
   .eyebrow {
-    @apply font-sans text-[0.62rem] font-medium uppercase tracking-[0.42em] text-champagne/90;
+    @apply font-sans text-[0.86rem] font-medium uppercase leading-[1.5] tracking-[0.16em] text-champagne/90;
   }
 
   .hairline {
@@ -179,11 +179,11 @@
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 font-sans text-[0.68rem] font-semibold uppercase tracking-[0.26em] transition-all duration-500;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full px-5 py-4 font-sans text-[1rem] font-semibold uppercase leading-[1.4] tracking-[0.08em] transition-all duration-500 sm:px-7;
   }
 
   .btn-gold {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 font-sans text-[0.68rem] font-semibold uppercase tracking-[0.26em] text-midnight transition-all duration-500;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full px-5 py-4 font-sans text-[1rem] font-semibold uppercase leading-[1.4] tracking-[0.08em] text-midnight transition-all duration-500 sm:px-7;
     background-image: linear-gradient(
       115deg,
       #c69a43 0%,
@@ -211,7 +211,7 @@
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-gold/40 px-7 py-3.5 font-sans text-[0.68rem] font-semibold uppercase tracking-[0.26em] text-ivory/90 transition-all duration-500;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-gold/40 px-5 py-4 font-sans text-[1rem] font-semibold uppercase leading-[1.4] tracking-[0.08em] text-ivory/90 transition-all duration-500 sm:px-7;
     background-color: rgba(255, 255, 255, 0.55);
   }
 
@@ -222,7 +222,7 @@
 
   .field {
     /* 16px en móvil evita el zoom automático de iOS al enfocar */
-    @apply w-full rounded-xl border border-midnight/15 bg-white px-4 py-3.5 font-sans text-base text-ivory transition-colors duration-300 sm:text-[0.9rem];
+    @apply w-full rounded-xl border border-midnight/15 bg-white px-4 py-4 font-sans text-[1.0625rem] leading-[1.45] text-ivory transition-colors duration-300 sm:text-[1.125rem];
   }
 
   .field::placeholder {
@@ -245,7 +245,7 @@
   }
 
   .label {
-    @apply mb-2 block font-sans text-[0.6rem] font-semibold uppercase tracking-[0.3em] text-warm/75;
+    @apply mb-2.5 block font-sans text-[0.86rem] font-semibold uppercase leading-[1.5] tracking-[0.14em] text-warm/75;
   }
 
   .gold-text {
@@ -265,7 +265,7 @@
   }
 
   .link-quiet {
-    @apply relative inline-flex items-center gap-1.5 text-[0.72rem] font-medium uppercase tracking-[0.2em] text-champagne/85 transition-colors duration-300;
+    @apply relative inline-flex items-center gap-1.5 text-[1rem] font-medium uppercase leading-[1.4] tracking-[0.08em] text-champagne/85 transition-colors duration-300;
   }
 
   .link-quiet:hover {

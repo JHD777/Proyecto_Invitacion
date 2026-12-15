@@ -42,10 +42,10 @@ const directWhatsapp = `https://wa.me/${rsvp.whatsapp}`;
 
         <div class="mt-8 border-l border-gold/30 pl-5">
           <p class="eyebrow">Antes del</p>
-          <p class="mt-2 font-display text-2xl leading-tight text-ivory">
+          <p class="mt-2 font-display text-[1.65rem] leading-tight text-ivory">
             {rsvp.deadline}
           </p>
-          <p class="mt-3 text-[0.72rem] leading-relaxed text-warm/70">
+          <p class="mt-3 text-[1.125rem] leading-relaxed text-warm/70">
             {event.dateLabel} · {event.timeLabel}
           </p>
 
@@ -55,7 +55,7 @@ const directWhatsapp = `https://wa.me/${rsvp.whatsapp}`;
             rel="noopener noreferrer"
             class="link-quiet mt-4"
           >
-            <MessageCircle size={13} stroke-width={1.5} aria-hidden="true" />
+            <MessageCircle size={16} stroke-width={1.5} aria-hidden="true" />
             {rsvp.whatsappDisplay}
           </a>
         </div>
@@ -99,7 +99,7 @@ const directWhatsapp = `https://wa.me/${rsvp.whatsapp}`;
                 ))
               }
             </select>
-            <p class="mt-2 text-[0.62rem] leading-relaxed text-warm/70">
+            <p class="mt-2 text-[1.125rem] leading-relaxed text-warm/70">
               Incluyéndote a ti, pueden ser hasta {rsvp.maxCompanions + 1}{' '}
               personas.
             </p>
@@ -117,7 +117,7 @@ const directWhatsapp = `https://wa.me/${rsvp.whatsapp}`;
           </div>
 
           <p
-            class="hidden rounded-lg border border-champagne/45 bg-champagne/[0.08] px-4 py-3 text-[0.72rem] leading-relaxed text-ivory"
+            class="hidden rounded-lg border border-champagne/45 bg-champagne/[0.08] px-4 py-3 text-[1.125rem] leading-relaxed text-ivory"
             data-rsvp-error
             role="alert"
           >
@@ -125,11 +125,11 @@ const directWhatsapp = `https://wa.me/${rsvp.whatsapp}`;
 
           <button type="submit" class="btn-gold w-full">
             Enviar por WhatsApp
-            <Send size={14} stroke-width={1.6} aria-hidden="true" />
+            <Send size={16} stroke-width={1.6} aria-hidden="true" />
           </button>
 
           <p
-            class="hidden text-center text-[0.7rem] leading-relaxed text-champagne/85"
+            class="hidden text-center text-[1.125rem] leading-relaxed text-champagne/85"
             data-rsvp-success
             aria-live="polite"
           >
@@ -137,12 +137,12 @@ const directWhatsapp = `https://wa.me/${rsvp.whatsapp}`;
             confirmación me llegará al instante.
           </p>
 
-          <p class="text-center text-[0.6rem] leading-relaxed text-warm/70">
+          <p class="text-center text-[1.125rem] leading-relaxed text-warm/70">
             {rsvp.successHint}
           </p>
 
           <noscript>
-            <p class="text-center text-[0.7rem] leading-relaxed text-warm/70">
+            <p class="text-center text-[1.125rem] leading-relaxed text-warm/70">
               ¿No se abre el formulario? Escríbeme directamente a
               <a class="text-champagne underline" href={directWhatsapp}>
                 {rsvp.whatsappDisplay}

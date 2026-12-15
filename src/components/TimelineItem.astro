@@ -48,15 +48,15 @@ const { entry, isLast = false, delay = 0 } = Astro.props;
 
   <div class="pb-1">
     <div class="flex items-baseline gap-3">
-      <span class="num-tab font-display text-xl leading-none text-champagne/90 sm:text-2xl">
+      <span class="num-tab font-display text-[1.55rem] leading-none text-champagne/90 sm:text-[1.75rem]">
         {entry.time}
       </span>
       <span class="mt-1 h-px flex-1 bg-gradient-to-r from-gold/20 to-transparent"></span>
     </div>
-    <h3 class="mt-2 font-display text-xl leading-tight text-ivory sm:text-[1.55rem]">
+    <h3 class="mt-2 font-display text-[1.5rem] leading-tight text-ivory sm:text-[1.7rem]">
       {entry.title}
     </h3>
-    <p class="mt-1.5 max-w-lg text-[0.82rem] leading-relaxed text-warm/80">
+    <p class="mt-2 max-w-lg text-[1.125rem] leading-relaxed text-warm/80">
       {entry.description}
     </p>
   </div>
