@@ -358,20 +358,7 @@ export const invitation: InvitationData = {
         ratio: 'landscape',
       },
     ],
-    externalLinks: [
-      {
-        label: 'Álbum de la noche',
-        description: 'Sube y descarga las fotos de la celebración',
-        href: 'https://photos.google.com/',
-        icon: 'album',
-      },
-      {
-        label: 'Playlist de la fiesta',
-        description: 'La banda sonora de mi graduación',
-        href: 'https://open.spotify.com/',
-        icon: 'playlist',
-      },
-    ],
+    externalLinks: [],
     shareNote:
       'Comparte tus fotos con #MiGraduacion2026 para que las guardemos todas.',
   },
