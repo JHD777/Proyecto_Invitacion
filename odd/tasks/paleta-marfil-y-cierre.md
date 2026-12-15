@@ -20,6 +20,7 @@ The site palette is exactly these five colors (from the reference image):
 - S1.6 The generated OG cover `public/images/og-cover.jpg` uses the new palette; regenerating it must not overwrite `public/images/logo-colegio.png` (restore that file from git after running the generator).
 - S1.7 Section order, copy, typography, animations and interactions stay as they are; only color/contrast treatments change.
 - S1.8 No old-palette literal remains anywhere in the repository (`src/data/invitation.ts` JSDoc example and the non-rendered `dressCode.suggested` swatches included: `#090B10` → `#071638`, `#D4AF37` → `#C69A43`, `#F7F4EB` → `#F4F0DF`), and the generated OG cover `public/images/og-cover.jpg` shows the event's real date and entry time (`25 · 12 · 2026`, `08:00 HRS`).
+- S1.9 The hero subtitle «Mi Graduación» renders in azul rey `#17458A` on the marfil background (8.15:1, WCAG AA) instead of the gold display gradient on marfil (2.27:1). The gold display gradient stays only where gold sits on azul marino (the welcome seal initials, 6.86:1).
 
 **S2 — The invitation stops working after the 25th.**
 Verbatim: "aparte la invitación lógicamente ya no funcione posterior al 25"
@@ -44,7 +45,8 @@ Verbatim: "hay que colocar que la fecha, la hora de ingreso sería a las 8" · "
 
 - T1 — S1 — route: gentle-ai-worker (writer) — commit: `9bb3e88 feat: apply navy, royal blue, gold and ivory palette` (S1.8 deferred to T3)
 - T2 — S2 — route: gentle-ai-worker (writer) — commit: `a1f0b28 feat: close the invitation after the event date`
-- T3 — S3 (+ S1.8) — route: gentle-ai-worker (writer) — commit: `chore: set entry time to 08:00`
+- T3 — S3 (+ S1.8) — route: gentle-ai-worker (writer) — commit: `0d66b66 chore: set entry time to 08:00 and align leftover palette literals`
+- T4 — S1.9 — route: gentle-ai-worker (writer) — commit: `fix: render hero subtitle in royal blue for legibility`
 
 Evidence:
 - T1: `ASTRO_TELEMETRY_DISABLED=1 npm run check` → 0 errors / 0 warnings / 0 hints (24 files); `npm run build` → 1 page built; old-palette grep over `dist/` → 0; new palette present (`#071638`, `#17458a`, `#c69a43`, `#f4f0df`, `#ffffff`); `git diff src/data/invitation.ts` → only `themeColor`; contrast on `#F4F0DF`: `#071638` 15.56:1, `#17458A` 8.16:1; gold `#C69A43` kept for ornaments/display only (2.27:1 on marfil).
@@ -55,3 +57,4 @@ Evidence:
 - L1 (user): "[Image #2] [Image #1] colores. Eso me dice que hay que cambiar los colores, pero en base a las siguientes imágenes que te pasé, con esos colores sería cambiarlo todo el proyecto. Eh, verlo también y demás, así que quiero que se cambie todo eso a esos colores, además que en principio eso, que aparte la invitación lógicamente ya no funcione posterior al 25, las básicas. Además que hay que colocar que la fecha, la hora de ingreso sería a las 8. Y no mucho más, solo esos cambios."
 - L2 (user, palette reference image caption): "La invitación tiene una paleta de colores azul marino, azul rey, dorado y blanco marfil. Es una combinación elegante, delicada y sofisticada." — Azul marino #071638 "Color principal de las flores y el birrete." · Azul rey #17458A "Detalles y flores azules." · Dorado #C69A43 "Letras, adornos y bordes." · Blanco marfil #F4F0DF "Fondo de la invitación." · Blanco #FFFFFF "Flores y detalles decorativos."
 - L3 (user, answering the entry-time question): "es en la mañana a las 8;00 am"
+- L4 (user, reviewing the gold hero subtitle on marfil): selected option "Pasarlo a azul rey" — "«Mi Graduación» en #17458A sobre marfil: 8.15:1, se lee nítido y mantiene la jerarquía; el dorado queda en bordes y adornos."
