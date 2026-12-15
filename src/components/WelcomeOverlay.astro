@@ -11,6 +11,7 @@ import ArrowRight from '@lucide/astro/icons/arrow-right';
 import { invitation } from '../data/invitation';
 import { asset } from '../lib/asset';
 import FloralCluster from './FloralCluster.astro';
+import FallingPetals from './FallingPetals.astro';
 import GoldDust from './GoldDust.astro';
 import ImageFrame from './ImageFrame.astro';
 import Ornament from './Ornament.astro';
@@ -44,27 +45,28 @@ const musicAvailable =
 
   <!-- Ramos florales tras el sobre: ya presentes con la invitación cerrada -->
   <div class="welcome-florals" aria-hidden="true">
+    <FallingPetals count={8} seed={41} />
     <div
       class="floral-corner floral-corner--tl"
-      style="--sway-dur:14s;--sway-delay:-3s"
+      style="--sway-dur:14s;--sway-delay:-3s;--breathe-dur:12s;--breathe-delay:-3.3s;--glint-dur:7.2s;--glint-delay:-1.4s"
     >
       <FloralCluster variant="spray" uid="wtl" bloomBase={120} />
     </div>
     <div
       class="floral-corner floral-corner--tr"
-      style="--sway-dur:16s;--sway-delay:-7s"
+      style="--sway-dur:16s;--sway-delay:-7s;--breathe-dur:13.5s;--breathe-delay:-7.9s;--glint-dur:8s;--glint-delay:-3.9s"
     >
       <FloralCluster variant="spray" uid="wtr" bloomBase={220} />
     </div>
     <div
       class="floral-corner floral-corner--bl"
-      style="--sway-dur:15s;--sway-delay:-5s"
+      style="--sway-dur:15s;--sway-delay:-5s;--breathe-dur:11s;--breathe-delay:-5.2s;--glint-dur:6.9s;--glint-delay:-2.2s"
     >
       <FloralCluster variant="spray" uid="wbl" bloomBase={300} />
     </div>
     <div
       class="floral-corner floral-corner--br"
-      style="--sway-dur:17s;--sway-delay:-9s"
+      style="--sway-dur:17s;--sway-delay:-9s;--breathe-dur:14s;--breathe-delay:-9.4s;--glint-dur:7.6s;--glint-delay:-5.5s"
     >
       <FloralCluster variant="spray" uid="wbr" bloomBase={400} />
     </div>

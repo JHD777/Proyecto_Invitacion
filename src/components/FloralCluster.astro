@@ -187,8 +187,14 @@ const SPECS: Record<NonNullable<Props['variant']>, Spec> = {
 };
 
 const spec = SPECS[variant];
+const [vbX, vbY, vbW, vbH] = spec.viewBox.split(/\s+/).map(Number);
+/** Transformación de cada hoja: se repite en la máscara del destello dorado. */
+const leafTransform = (leaf: Leaf): string =>
+  `translate(${leaf.x},${leaf.y}) rotate(${leaf.r}) scale(${leaf.s})`;
 const bloomDelay = (offset: number): string =>
   `--bloom:${(bloomBase + offset * 85).toFixed(0)}ms`;
+const spinDelay = (index: number): string =>
+  index === 0 ? '0s' : `-${index * 6}s`;
 const peonyIndex = 0;
 const daisyIndex = spec.peonies.length;
 ---
@@ -213,6 +219,7 @@ const daisyIndex = spec.peonies.length;
 
     <path id={`${p}-petal`} d={PEONY_PETAL}></path>
     <path id={`${p}-dpetal`} d={DAISY_PETAL}></path>
+    <path id={`${p}-leaf-shape`} d="M0 0C8-7 22-7 30 0 22 7 8 7 0 0Z"></path>
     <g id={`${p}-leaf`}>
       <path d="M0 0C8-7 22-7 30 0 22 7 8 7 0 0Z" fill="#C69A43"></path>
       <path
@@ -222,6 +229,35 @@ const daisyIndex = spec.peonies.length;
         stroke-opacity="0.22"
         stroke-width="0.8"></path>
     </g>
+
+    <!-- Destello dorado: degradado que viaja y máscara con la silueta de las hojas -->
+    <linearGradient
+      id={`${p}-glint`}
+      gradientUnits="userSpaceOnUse"
+      x1={vbX}
+      y1={vbY}
+      x2={vbX + vbW}
+      y2={vbY + vbH}
+    >
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"></stop>
+      <stop offset="0.42" stop-color="#FFFFFF" stop-opacity="0.62"></stop>
+      <stop offset="0.58" stop-color="#FFFFFF" stop-opacity="0.62"></stop>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop>
+    </linearGradient>
+    <mask
+      id={`${p}-glint-mask`}
+      maskUnits="userSpaceOnUse"
+      x={vbX}
+      y={vbY}
+      width={vbW}
+      height={vbH}
+    >
+      <g fill="#FFFFFF">
+        {spec.leaves.map((leaf) => (
+          <use href={`#${p}-leaf-shape`} transform={leafTransform(leaf)} />
+        ))}
+      </g>
+    </mask>
 
     <!-- Peonía / rosa: 3 anillos de pétalos girados + centro dorado -->
     <symbol id={`${p}-peony-bloom`} viewBox="-46 -46 92 92" overflow="visible">
@@ -274,11 +310,21 @@ const daisyIndex = spec.peonies.length;
   <!-- Hojas doradas -->
   <g>
     {spec.leaves.map((leaf) => (
-      <use
-        href={`#${p}-leaf`}
-        transform={`translate(${leaf.x},${leaf.y}) rotate(${leaf.r}) scale(${leaf.s})`}
-      />
+      <use href={`#${p}-leaf`} transform={leafTransform(leaf)} />
     ))}
+  </g>
+
+  <!-- Destello dorado sobre las hojas (la máscara limita el brillo a su silueta) -->
+  <g mask={`url(#${p}-glint-mask)`}>
+    <rect
+      class="floral-glint-sweep"
+      style={`--glint-w:${vbW}px`}
+      x={vbX}
+      y={vbY}
+      width={vbW}
+      height={vbH}
+      fill={`url(#${p}-glint)`}
+    />
   </g>
 
   <!-- Bayas -->
@@ -294,20 +340,27 @@ const daisyIndex = spec.peonies.length;
     ))}
   </g>
 
-  <!-- Margaritas -->
+  <!-- Margaritas: giran muy despacio sobre su propio centro -->
   {spec.daisies.map((daisy, i) => (
     <g transform={`translate(${daisy.x},${daisy.y}) rotate(${daisy.r}) scale(${daisy.s})`}>
       <g class="floral-bloom" style={bloomDelay(daisyIndex + i)}>
-        <use href={`#${p}-daisy-bloom`} x="-30" y="-30" width="60" height="60" />
+        <g
+          class="floral-spin"
+          style={`--spin-dur:${44 + i * 7}s;--spin-delay:${spinDelay(i)}`}
+        >
+          <use href={`#${p}-daisy-bloom`} x="-30" y="-30" width="60" height="60" />
+        </g>
       </g>
     </g>
   ))}
 
-  <!-- Peonías -->
+  <!-- Peonías: respiran (escala mínima + giro leve) bajo el balanceo del ramo -->
   {spec.peonies.map((peony, i) => (
     <g transform={`translate(${peony.x},${peony.y}) rotate(${peony.r}) scale(${peony.s})`}>
-      <g class="floral-bloom" style={bloomDelay(peonyIndex + i)}>
-        <use href={`#${p}-peony-bloom`} x="-46" y="-46" width="92" height="92" />
+      <g class="floral-breathe" style={`--breathe-i:${i}`}>
+        <g class="floral-bloom" style={bloomDelay(peonyIndex + i)}>
+          <use href={`#${p}-peony-bloom`} x="-46" y="-46" width="92" height="92" />
+        </g>
       </g>
     </g>
   ))}
