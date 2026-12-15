@@ -189,7 +189,7 @@ export const invitation: InvitationData = {
     ogImage: '/images/og-cover.jpg',
     ogImageAlt:
       'Invitación de graduación de Alicia Espinoza Ocaña — Colegio Nacional Manuel María Caballero',
-    themeColor: '#070709',
+    themeColor: '#F4F0DF',
     locale: 'es_BO',
     author: 'Alicia Espinoza Ocaña',
   },

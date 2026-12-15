@@ -14,7 +14,7 @@
 >
   <div
     id="scroll-progress-bar"
-    class="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-gold/40 via-champagne to-gold/70 shadow-[0_0_12px_rgba(235,208,115,0.65)] transition-transform duration-75 ease-out"
+    class="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-gold/40 via-gold to-gold/70 shadow-[0_0_12px_rgba(198,154,67,0.55)] transition-transform duration-75 ease-out"
   >
   </div>
 </div>
@@ -131,8 +131,8 @@
           glow1Y,
           Math.max(width, height) * 0.42,
         );
-        g1.addColorStop(0, `rgba(212, 175, 55, ${0.075 + scrollBoost * 0.045})`);
-        g1.addColorStop(1, 'rgba(212, 175, 55, 0)');
+        g1.addColorStop(0, `rgba(198, 154, 67, ${0.11 + scrollBoost * 0.05})`);
+        g1.addColorStop(1, 'rgba(198, 154, 67, 0)');
         ctx.fillStyle = g1;
         ctx.fillRect(0, 0, width, height);
 
@@ -146,8 +146,8 @@
           glow2Y,
           Math.max(width, height) * 0.36,
         );
-        g2.addColorStop(0, `rgba(235, 208, 115, ${0.055 + scrollBoost * 0.035})`);
-        g2.addColorStop(1, 'rgba(235, 208, 115, 0)');
+        g2.addColorStop(0, `rgba(23, 69, 138, ${0.045 + scrollBoost * 0.03})`);
+        g2.addColorStop(1, 'rgba(23, 69, 138, 0)');
         ctx.fillStyle = g2;
         ctx.fillRect(0, 0, width, height);
 
@@ -167,13 +167,13 @@
 
           projected.push({ x: px, y: py, alpha });
 
-          ctx.fillStyle = `rgba(235, 208, 115, ${alpha})`;
+          ctx.fillStyle = `rgba(198, 154, 67, ${alpha})`;
           ctx.beginPath();
           ctx.arc(px, py, s.radius, 0, Math.PI * 2);
           ctx.fill();
 
           if (s.isCross) {
-            ctx.strokeStyle = `rgba(248, 245, 236, ${alpha * 0.55})`;
+            ctx.strokeStyle = `rgba(255, 255, 255, ${alpha * 0.65})`;
             ctx.lineWidth = 0.7;
             drawCross(px, py, s.radius);
           }
@@ -193,7 +193,7 @@
             const distSq = dx * dx + dy * dy;
             if (distSq < linkDist * linkDist) {
               const strength = 1 - Math.sqrt(distSq) / linkDist;
-              ctx.strokeStyle = `rgba(212, 175, 55, ${linkAlpha * strength})`;
+              ctx.strokeStyle = `rgba(23, 69, 138, ${linkAlpha * strength})`;
               ctx.beginPath();
               ctx.moveTo(a.x, a.y);
               ctx.lineTo(b.x, b.y);
