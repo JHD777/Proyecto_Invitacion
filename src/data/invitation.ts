@@ -364,8 +364,8 @@ export const invitation: InvitationData = {
   },
 
   rsvp: {
-    whatsapp: '59167974310', // código de país + número, sin "+"
-    whatsappDisplay: '+591 679 74310',
+    whatsapp: '59171351089', // código de país + número, sin "+"
+    whatsappDisplay: '+591 713 51089',
     deadline: '10 de Diciembre de 2026',
     title: 'Confirmar asistencia',
     subtitle: 'RSVP',
